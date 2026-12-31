@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ecdc">
+<meta name="description" content="从武侠打到封神 · UI 风格设定 v1 —— dream_game 策划案 H5（md 原稿同步生成）">
+<title>从武侠打到封神 · UI 风格设定 v1</title>
+<style>
+:root{
+  --paper:#f4ecdc; --paper-2:#efe4cd; --card:#fffaf0cc; --bar:rgba(244,236,220,.86);
+  --ink:#2a1f18; --ink-soft:#5b4a3d; --muted:#8b7765; --line:rgba(70,45,25,.16);
+  --accent:#9c2b22; --accent-2:#c99a3d; --gold:#b98a2e;
+  --th-bg:#efe2c9; --stripe:#f8f1e2; --hl:#ead8b0;
+  --shadow:0 10px 30px rgba(70,45,25,.10);
+  --maxw:860px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#171310; --paper-2:#211a15; --card:#221b1599; --bar:rgba(23,19,16,.86);
+    --ink:#efe4d2; --ink-soft:#c9bba8; --muted:#9c8c7a; --line:rgba(255,255,255,.12);
+    --accent:#e0664f; --accent-2:#d6aa55; --gold:#d6aa55;
+    --th-bg:#2b211a; --stripe:#1f1813; --hl:#5a3d25;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 85% -5%, rgba(201,154,61,.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(156,43,34,.08), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(120,90,50,.025) 0 1px, transparent 1px 4px);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-size:16.5px; line-height:1.85; letter-spacing:.01em;
+  overflow-x:hidden;
+}
+a{color:var(--accent)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:80;transition:width .12s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:52px;z-index:70;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 14px;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink);text-decoration:none}
+.brand .mark{width:22px;height:22px;flex:0 0 auto;border:1.5px solid var(--accent);border-radius:5px;display:grid;place-items:center;font-family:serif;font-size:13px;color:var(--accent);line-height:1;transform:rotate(3deg)}
+.brand b{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:15px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.top-actions button, .top-actions a{
+  appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+  border-radius:999px;padding:6px 12px;font-size:13px;line-height:1;cursor:pointer;text-decoration:none;
+  font-family:inherit;min-height:32px;display:inline-flex;align-items:center;gap:5px;
+}
+.top-actions button:active{transform:scale(.97)}
+.hero{position:relative;max-width:var(--maxw);margin:0 auto;padding:104px 20px 34px;overflow:hidden}
+.hero-art{position:absolute;right:-8%;bottom:-6px;width:min(78vw,600px);opacity:.95;pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.32em;color:var(--accent);font-weight:600;text-transform:uppercase}
+.hero h1{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-weight:700;font-size:clamp(36px,9.5vw,64px);line-height:1.14;margin:14px 0 10px;letter-spacing:.03em;text-shadow:0 1px 0 rgba(255,255,255,.15)}
+.hero .sub{font-size:clamp(14px,3.8vw,17px);color:var(--muted);letter-spacing:.12em}
+.hero .tagline{margin:26px 0 0;padding-left:14px;border-left:2px solid var(--accent-2);font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(16px,4vw,19px);line-height:1.7;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:12px;color:var(--ink-soft);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;line-height:1.6}
+.hero .scroll-hint{margin-top:26px;font-size:12px;color:var(--muted);letter-spacing:.1em}
+.doc{max-width:var(--maxw);margin:0 auto;padding:6px 20px 40px}
+.doc h2{
+  font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:clamp(22px,5.4vw,30px);
+  line-height:1.35;margin:58px 0 16px;padding-top:22px;border-top:1px solid var(--line);
+  position:relative;scroll-margin-top:66px;
+}
+.doc h2::before{content:"";display:inline-block;width:6px;height:.82em;background:var(--accent);margin-right:10px;border-radius:2px;vertical-align:-.06em}
+.doc h3{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:clamp(18px,4.6vw,22px);line-height:1.45;margin:34px 0 10px;color:var(--accent);scroll-margin-top:66px}
+.doc p{margin:12px 0}
+.doc ul,.doc ol{padding-left:1.3em;margin:10px 0}
+.doc li{margin:6px 0}
+.doc li>p{margin:4px 0}
+.doc strong{font-weight:700;color:var(--ink);background:linear-gradient(transparent 62%,var(--hl) 0);padding:0 2px;border-radius:2px}
+.doc blockquote{margin:18px 0;padding:13px 16px;background:var(--card);border-left:3px solid var(--accent-2);border-radius:0 12px 12px 0;color:var(--ink-soft);font-size:.94em;box-shadow:var(--shadow)}
+.doc blockquote p{margin:6px 0}
+.doc hr{border:none;border-top:1px dashed var(--line);margin:36px 0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.doc table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.65}
+.doc th{background:var(--th-bg);text-align:left;font-weight:700;white-space:nowrap;color:var(--ink)}
+.doc th,.doc td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tr:last-child td{border-bottom:none}
+.doc tr:nth-child(even) td{background:var(--stripe)}
+.table-hint{font-size:12px;color:var(--muted);margin:2px 0 18px;padding-left:4px;display:none}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--th-bg);padding:1px 5px;border-radius:5px}
+.doc a{color:var(--accent);text-underline-offset:3px}
+.doc-delivery{font-size:12px;color:var(--muted);margin-top:8px}
+footer.doc-foot{max-width:var(--maxw);margin:0 auto;padding:26px 20px 56px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.9}
+footer.doc-foot a{color:var(--ink-soft)}
+#toTop{
+  position:fixed;right:14px;bottom:18px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:.2s;z-index:65;cursor:pointer;backdrop-filter:blur(8px);box-shadow:var(--shadow)
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#tocOverlay{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:.22s;z-index:74}
+#tocDrawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,350px);background:var(--paper);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:75;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18)}
+body.toc-open #tocOverlay{opacity:1;pointer-events:auto}
+body.toc-open #tocDrawer{transform:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px}
+.toc-head strong{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;letter-spacing:.06em}
+.toc-head button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.toc-sub{padding:0 18px 8px;font-size:12px;color:var(--muted)}
+.toc-list{flex:1;overflow-y:auto;padding:4px 12px 20px;-webkit-overflow-scrolling:touch}
+.toc-list a{display:block;text-decoration:none;padding:8px 10px;border-radius:9px;color:var(--ink-soft);font-size:13.5px;line-height:1.5}
+.toc-list a.lv2{font-weight:600;color:var(--ink);margin-top:3px}
+.toc-list a.lv3{padding-left:24px;font-size:12.5px;color:var(--muted)}
+.toc-list a.active{background:var(--th-bg);color:var(--accent)}
+.toc-foot{padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.toc-foot a{color:var(--ink-soft)}
+@media (max-width:560px){
+  body{font-size:15.5px;line-height:1.82}
+  .hero{padding:92px 18px 26px}
+  .doc{padding:2px 16px 34px}
+  .doc table{font-size:13px;min-width:520px}
+  .doc th,.doc td{padding:8px 10px}
+  .table-hint{display:block}
+  .hero-art{right:-24%;width:96vw;opacity:.8}
+  .top-actions .desk-only{display:none}
+}
+@media print{
+  .topbar,#progress,#toTop,#tocDrawer,#tocOverlay{display:none!important}
+  body{background:#fff;color:#111}
+  .hero{padding-top:24px}
+  .table-wrap{overflow:visible;box-shadow:none}
+  .doc table{min-width:0}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="文档中心">
+    <span class="mark">门</span><b>dream_game · 策划案</b>
+  </a>
+  <div class="top-actions">
+    <a class="desk-only" href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/ui-style-v1.md" target="_blank" rel="noopener">md 原稿</a>
+    <button type="button" id="tocBtn" aria-controls="tocDrawer" aria-expanded="false">☰ 目录</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--accent-2)" stop-opacity=".55"/>
+          <stop offset="1" stop-color="var(--accent)" stop-opacity=".12"/>
+        </linearGradient>
+        <linearGradient id="mtG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--ink-soft)" stop-opacity=".20"/>
+          <stop offset="1" stop-color="var(--ink-soft)" stop-opacity=".03"/>
+        </linearGradient>
+      </defs>
+      <circle cx="940" cy="104" r="78" fill="url(#sunG)"/>
+      <path d="M0 322 L120 262 L228 308 L360 226 L470 300 L600 246 L720 312 L850 244 L980 314 L1110 262 L1200 300 L1200 420 L0 420 Z" fill="url(#mtG)"/>
+      <g fill="none" stroke="var(--accent-2)" stroke-opacity=".55" stroke-width="2">
+        <path d="M110 158 q40 -22 80 0 q34 -16 66 0"/><path d="M210 122 q30 -16 60 0"/><path d="M520 110 q46 -24 92 0 q30 -14 58 0"/>
+      </g>
+      <g transform="translate(868 46)" fill="var(--accent)" opacity=".72">
+        <rect x="0" y="126" width="14" height="226" rx="2"/>
+        <rect x="148" y="126" width="14" height="226" rx="2"/>
+        <path d="M-44 124 Q28 100 81 60 Q134 100 206 124 L191 137 Q126 116 81 84 Q36 116 -29 137 Z"/>
+        <rect x="-22" y="146" width="206" height="14" rx="2"/>
+        <rect x="20" y="168" width="122" height="10" rx="2" opacity=".75"/>
+        <path d="M30 178 q0 70 12 120" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-opacity=".8" stroke-dasharray="4 6"/>
+        <path d="M132 178 q0 70 -12 120" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-opacity=".8" stroke-dasharray="4 6"/>
+      </g>
+      <path d="M0 382 Q180 340 340 372 T700 366 T1030 376 T1200 356 L1200 420 L0 420 Z" fill="var(--ink)" opacity=".16"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="kicker">dream_game · UI 风格设定</div>
+      <h1>从武侠打到封神</h1>
+      <div class="sub">UI 风格设定 v1</div>
+      <p class="tagline">凡人的终点，是神话的起点。<br>江湖之上，是神话。</p>
+      <div class="chips">
+        <span class="chip">版本 v1</span>
+        <span class="chip">2026-12-31</span>
+        <span class="chip">md + H5 双版本</span>
+        <span class="chip">约 14 分钟</span>
+        <span class="chip">8 个章节</span>
+      </div>
+      <div class="scroll-hint">向下滑动阅读 ↓</div>
+    </div>
+  </section>
+
+  <article class="doc" id="doc">
+<blockquote>
+<p>版本 v1 · 2026-12-31 · 主美建议稿<br>
+暮色丹青 × 古风水墨｜竖屏手游｜依据《美术画风方案 v2》与登录主视觉 v002。此版只定规范，尺寸、动效和性能指标供首轮样张与实机验证。</p>
+</blockquote>
+<h2 id="sec-1">01 一盏灯、一圈金、一方纸</h2>
+<p>归云镇入夜，檐下心火映到石板上。玩家先看到白马照夜，再沿着灯影找到「登录」。进街后，琥珀色收成右下角的一段细弧。打开任务册，墨面翻成暖纸，刚才那盏灯变成「点亮心火」旁的双柱护焰纹。</p>
+<p><strong>墨托操作，纸承阅读，金指向下一步。</strong> 记住墨线分色、干湿对照、冷暖留白。场景负责讲故事，控件只回答三件事——能点哪里、当前如何、点完发生了什么。</p>
+<ul>
+<li><strong>人间九野</strong>　用墨褐勾出有起收的外缘，纸纤维配旧铜。亮街加深控件局部底色，暗巷补浅边，马耳、缰绳和落蹄处保持干净。</li>
+<li><strong>上界封神</strong>　外围换石青 #23445B、冷铜 #526365 和哑金 #C59B48，曲线收直，刻槽更利。文字区沿用下表底色。按钮位置、轮廓与触发时机不变。</li>
+<li><strong>检验焦点</strong>　把登录画面缩到四分之一，仍能从马、灯、按钮读出方向。进战斗后先认出敌方起手，再看清可用招式。一个屏幕只保留一个实色主操作。</li>
+</ul>
+<h3 id="sec-1-1">材质分配</h3>
+<p>按可见 UI 面积估算，剔除场景和文字。以 <strong>85% 安静底面、12% 边缘笔触、3% 暖色提示</strong> 起稿。登录可放宽到 5% 暖色，按整屏计算。下列透明度指单层叠加，定稿看合成结果。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>材质</th>
+<th>落笔与范围</th>
+<th>收笔位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宣纸</td>
+<td>暖纸底叠 3%–5% 短纤维，墨面只留 2% 纸纹</td>
+<td>正文下方降到 2% 以内，禁止黄斑、焦边和重复折痕</td>
+</tr>
+<tr>
+<td>湿墨</td>
+<td>面板一角向内洇 8–16 px，透明度 6%–10%</td>
+<td>距字形 8 px 前消失，避开输入光标与数字</td>
+</tr>
+<tr>
+<td>飞白与墨线</td>
+<td>外轮廓 1–2 px，干笔断口只占一边长度的 10% 以内</td>
+<td>每块面板最多一处飞白，命中边界和焦点线连续</td>
+</tr>
+<tr>
+<td>旧铜与朱砂</td>
+<td>1 px 哑光铜线指向选中项，朱砂 #A64330 小印标记落款</td>
+<td>每页至多一印，避开报错字段。无金属浮雕、外发光和满框花纹</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<h2 id="sec-2">02 两套底色与文字实测</h2>
+<p><strong>墨底 #25292D</strong> 用于登录、战斗和叠在场景上的短信息。<strong>纸底 #EDE3CF</strong> 用于任务、招式册和长说明。换底时整列换色。色样上的字即前景色，数值为 sRGB 纯色相对亮度对比度。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>墨底</th>
+<th>纸底</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主文字</td>
+<td><span style="display:inline-block;background:#25292D;color:#EDE3CF;padding:2px 8px;border-radius:4px">#EDE3CF</span> 11.50∶1</td>
+<td><span style="display:inline-block;background:#EDE3CF;color:#302B29;padding:2px 8px;border-radius:4px">#302B29</span> 10.97∶1</td>
+</tr>
+<tr>
+<td>辅助与占位</td>
+<td><span style="display:inline-block;background:#25292D;color:#BFC9CA;padding:2px 8px;border-radius:4px">#BFC9CA</span> 8.66∶1</td>
+<td><span style="display:inline-block;background:#EDE3CF;color:#475C66;padding:2px 8px;border-radius:4px">#475C66</span> 5.51∶1</td>
+</tr>
+<tr>
+<td>旧铜焦点</td>
+<td><span style="display:inline-block;background:#25292D;color:#D59A53;padding:2px 8px;border-radius:4px">#D59A53</span> 5.98∶1</td>
+<td><span style="display:inline-block;background:#EDE3CF;color:#78511D;padding:2px 8px;border-radius:4px">#78511D</span> 5.51∶1</td>
+</tr>
+<tr>
+<td>错误与气血</td>
+<td><span style="display:inline-block;background:#25292D;color:#FF9982;padding:2px 8px;border-radius:4px">#FF9982</span> 7.07∶1</td>
+<td><span style="display:inline-block;background:#EDE3CF;color:#963527;padding:2px 8px;border-radius:4px">#963527</span> 5.82∶1</td>
+</tr>
+<tr>
+<td>成功与恢复</td>
+<td><span style="display:inline-block;background:#25292D;color:#94D7B3;padding:2px 8px;border-radius:4px">#94D7B3</span> 8.81∶1</td>
+<td><span style="display:inline-block;background:#EDE3CF;color:#245D48;padding:2px 8px;border-radius:4px">#245D48</span> 6.03∶1</td>
+</tr>
+<tr>
+<td>警告</td>
+<td><span style="display:inline-block;background:#25292D;color:#F3C574;padding:2px 8px;border-radius:4px">#F3C574</span> 9.10∶1</td>
+<td><span style="display:inline-block;background:#EDE3CF;color:#774710;padding:2px 8px;border-radius:4px">#774710</span> 6.12∶1</td>
+</tr>
+<tr>
+<td>信息与进度</td>
+<td><span style="display:inline-block;background:#25292D;color:#A4CDE8;padding:2px 8px;border-radius:4px">#A4CDE8</span> 8.70∶1</td>
+<td><span style="display:inline-block;background:#EDE3CF;color:#23445B;padding:2px 8px;border-radius:4px">#23445B</span> 8.05∶1</td>
+</tr>
+<tr>
+<td>禁用文字</td>
+<td><span style="display:inline-block;background:#25292D;color:#A0A7AD;padding:2px 8px;border-radius:4px">#A0A7AD</span> 6.02∶1</td>
+<td><span style="display:inline-block;background:#EDE3CF;color:#635E59;padding:2px 8px;border-radius:4px">#635E59</span> 5.03∶1</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<p>主按钮用琥珀 #D59A53 配墨字 #25292D（5.98∶1），按下改 #C48A49（4.94∶1）。纸上补墨边分开按钮与纸面。心火橙 #FF752E 仅留在灯芯和瞬时火星。暖色面积优先让给主操作，气血用细条。</p>
+<p><strong>验色</strong>　字、占位符、倒计时和禁用说明均 ≥4.5∶1，必要图形与邻接底色 ≥3∶1。取合成后字下最亮和最暗底色，按（较亮相对亮度 + 0.05）÷（较暗相对亮度 + 0.05）复算，取低值。失败先移纹理，再补实底。不要把整组控件降低透明度。</p>
+<h2 id="sec-3">03 字要有笔锋，也要认得快</h2>
+<p>下文 px 均为逻辑像素。字号与行高成对给出。书法只留给游戏名、章名和场景名，标题用原创行书，横细竖重，字内留白连通。飞白避开「封」「神」的关键转折。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>字号 / 行高</th>
+<th>字体与规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>游戏全名</td>
+<td>36 / 48</td>
+<td>「从武侠打到封神」完整居中，窄屏最小 32，留出左右笔锋</td>
+</tr>
+<tr>
+<td>章名、面板标题</td>
+<td>26 / 36、20 / 28</td>
+<td>章名行书，面板用思源宋体半粗，最多两行</td>
+</tr>
+<tr>
+<td>主按钮、正文</td>
+<td>18 / 26、16 / 24</td>
+<td>思源黑体中粗、常规，正文左齐，段距 8</td>
+</tr>
+<tr>
+<td>短签、提示、错误</td>
+<td>14 / 20</td>
+<td>黑体中等，移动端所有功能文字最小 14</td>
+</tr>
+<tr>
+<td>气血、冷却、英文</td>
+<td>16 / 22</td>
+<td>Noto Sans 等宽数字特性 tnum，英文用常规字宽，数值右齐</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<p>缺字回退系统中文黑体与 sans-serif。打包前核对商用及嵌入许可，字体按需裁剪。动态文案独立渲染，预留 30% 扩字空间。按钮放不下先改短动词，再加高，禁止横向挤字或缩破下限。</p>
+<h2 id="sec-4">04 从登录到战斗的版面</h2>
+<p><strong>布局基准 390 × 844</strong>，美术背景按 1080 × 1920 留出血。两者比例不同，背景等比铺满，控件按逻辑尺寸独立排版。390 宽时四列各 78，列距 14，两侧各 18。其他宽度先扣系统左右安全区，再扣两侧边距和三道列距，余宽四等分。间距取 4 的倍数，常用 8、12、16、24。</p>
+<p>上下分别从系统安全区向内留 12，平台胶囊外扩 8 作为避让区。面板圆角 8，按钮和输入框 4，描边 1，聚焦描边 2。浮层仅一层墨黑投影，向下 4、模糊 12、透明度 18%。常驻 HUD 不投影。</p>
+<h3 id="sec-4-1">登录 v002 的落位</h3>
+<ul>
+<li><strong>上段</strong>　约画高 12%–25% 放全名与短副题，行书落在云隙。30%–50% 留给照夜与心火灯，天门横锁留出可辨的负形。标题以画风 v2 为准。</li>
+<li><strong>下段</strong>　墨面板中心约在画高 70%，宽取可用宽的 80%，上限 360。390 宽时面板宽 312，内距 20，用户名、密码、「登录」三行各 272 × 52，行距 16，总高 228。保留 v002 低对比旧漆木外沿，内面压入纸纹。无注册、找回、验证码或第三方入口。</li>
+<li><strong>短屏与键盘</strong>　优先收掉上下空隙和副题。键盘弹出后把表单移到可视区，必要时整表滚动，聚焦框、错误行与提交按钮可达。键盘收起恢复原锚点。</li>
+</ul>
+<h3 id="sec-4-2">任务册、弹窗与 HUD</h3>
+<p>任务册占四列，纸边内缩 16，页签固定，正文单独滚动。弹窗宽取安全区宽减 36 与 340 的较小值，高不超过可用高度 80%。上标题、中说明、下操作，背景蒙墨 48%，底层停止响应。双按钮左次右主，窄屏文字碰撞就纵排。</p>
+<p>探索时左上显示头像和气血，任务短签最多两行，右上绕开胶囊。战斗收起短签，左下移动、右下招式，主招 64、副招 48，热区相隔至少 8。屏幕中间 50% 宽度不放常驻大面板。锁定招式收入册页，附开启条件。</p>
+<h2 id="sec-5">05 组件绘制与操作</h2>
+<p><strong>所有可点区域至少 44 × 44</strong>，视觉小件用透明热区补齐，热区互不覆盖。按下缩放只作用于画面，命中盒保持原位。点击移出再松手取消。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>形与字</th>
+<th>交互细节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主按钮</td>
+<td>高 52，左右内距 20，琥珀实底墨字</td>
+<td>用「登录」「领取」等明确动词。字下不铺纹理</td>
+</tr>
+<tr>
+<td>次按钮</td>
+<td>高 48，随面板底色，1 px 旧铜边</td>
+<td>同排与主按钮等高，按下边宽增至 2</td>
+</tr>
+<tr>
+<td>圆形招式</td>
+<td>墨圆底，米白剪影占直径 55%，金弧内缩 3</td>
+<td>心火用双柱护焰，静息留缺，按下缩环，冷却灰扇面退去，就绪合环一次</td>
+</tr>
+<tr>
+<td>输入框</td>
+<td>高 52，左右内距 12，前置图标 20，间隔 8</td>
+<td>焦点出现铜线与光标，输入后保留字段可访问名称。错误行放框下，不盖输入值</td>
+</tr>
+<tr>
+<td>密码显隐</td>
+<td>右端留 44，眼形 20</td>
+<td>默认遮蔽，点击切换开眼与斜线眼，动作名同步「隐藏密码」或「显示密码」。保留光标，切后台恢复遮蔽</td>
+</tr>
+<tr>
+<td>开关与勾选</td>
+<td>轨道 44 × 24，滑块 20，方框 20</td>
+<td>开关右移露出「开」，勾选用实勾。整行可点，停止事件冒泡以免切换两次</td>
+</tr>
+<tr>
+<td>页签与导航</td>
+<td>高 48，最多四项等分，图标配短字</td>
+<td>当前项加粗并落一笔 2 px 短线，换页保留滚动位置，返回键先关最上层</td>
+</tr>
+<tr>
+<td>图标与头像</td>
+<td>图标在 24 方格内留 2，主线 2、辅线 1.5。头像直径 48</td>
+<td>剪影先于内纹，头像一圈旧铜，裁切避开眼睛，角标不遮脸</td>
+</tr>
+<tr>
+<td>气血与进度</td>
+<td>气血高 8、进度高 6，实心条配浅色端点</td>
+<td>数字放条外实底，气血写当前值与上限，低于 25% 加裂口与「危」。进度只显示真实比例</td>
+</tr>
+<tr>
+<td>提示与确认</td>
+<td>短提示最多两行，停留 2 秒，避开拇指区</td>
+<td>可恢复错误常驻至修正。不可逆操作用弹窗写清对象与代价，默认焦点给取消</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<h2 id="sec-6">06 六态与过渡</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>可见反馈</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认</td>
+<td>实底、完整标签，焦点另加连续外圈</td>
+<td>可点区域与朗读名称同步</td>
+</tr>
+<tr>
+<td>按下</td>
+<td>80 ms 收至 97%，金环内移 2</td>
+<td>松开 120 ms 恢复，命中才提交</td>
+</tr>
+<tr>
+<td>禁用</td>
+<td>撤去金弧与实色填充，改禁用字色和锁形</td>
+<td>拦截操作，旁列原因与恢复条件</td>
+</tr>
+<tr>
+<td>加载</td>
+<td>原位短墨弧与「登录中」，按钮宽度不变</td>
+<td>立即锁重复提交，超过 300 ms 才显示转动，超时恢复重试</td>
+</tr>
+<tr>
+<td>错误</td>
+<td>叹号、错误色和具体短句</td>
+<td>字段缺失聚焦首错。网络失败提示「连接中断，请重试」，保留已填内容</td>
+</tr>
+<tr>
+<td>成功</td>
+<td>勾形和「已登录」，金线合拢一次</td>
+<td>200 ms 后进入下一页，旧请求回调不再触发跳转</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<p>有真实进度时以墨线从左至右展卷，未知时短弧每 1.2 秒一圈。弹窗淡入 160 ms、退出 120 ms，换页 220 ms，避免用整屏泼墨遮住点击。开启减少动态效果后改静态文字、即刻换页，保留勾、锁与错误说明。</p>
+<h2 id="sec-7">07 水墨资源与登录分层</h2>
+<p><strong>先做静态可读版。</strong> 面板用 48 × 48 九宫格，四边各保护 12，按钮用 32 × 32、各保护 8。中心只伸展纯底。宣纸纤维另用 128 方形无缝贴图平铺，飞白、印、环、角花独立切图，锁定端点，避免拉长笔锋。尺寸均按 1 倍逻辑标注，交付 2 倍透明切图，图集边缘扩 2 物理像素。</p>
+<h3 id="sec-7-1">登录图层接口</h3>
+<p>下表由远到近，编号留出插层空间。背景层共用场景坐标，UI 使用独立安全区。以 v002 静帧为落点，所有可动层导出透明边和被遮挡的补底。预留层允许为空，不据此新增人物或改写剧情。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层名</th>
+<th>锚点与内容</th>
+<th>动效接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00 BG</td>
+<td>长街消失点，补齐屋檐和地面</td>
+<td>锁定镜头，适配裁边</td>
+</tr>
+<tr>
+<td>10 Cloud</td>
+<td>远山云带，两端各留 5%</td>
+<td>横移 6 px / 12 秒，循环无接缝</td>
+</tr>
+<tr>
+<td>20 Gate</td>
+<td>门底中点，门体与横锁独立，底部加云遮罩</td>
+<td>门缝亮度随心火微变，横锁不解开</td>
+</tr>
+<tr>
+<td>30 Lantern</td>
+<td>悬挂点，架、芯和地面倒影分离</td>
+<td>摆幅 ±2°，灯芯与倒影共用亮度参数</td>
+</tr>
+<tr>
+<td>40 Leaves</td>
+<td>檐下发射区，可替换季节粒子</td>
+<td>同屏最多 8 片，避开马脸、字区和输入框</td>
+</tr>
+<tr>
+<td>50 Rider</td>
+<td>马蹄接地点，人、马、缰绳、接地影分件</td>
+<td>预留呼吸和鬃尾，蹄影贴地，骑手可关闭</td>
+</tr>
+<tr>
+<td>60 UI</td>
+<td>顶部标题、底部面板与最上层反馈</td>
+<td>独立接收输入，场景漂移不影响点击</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<h3 id="sec-7-2">性能与维护</h3>
+<ul>
+<li><strong>分开复用</strong>　全局维护颜色、字号、间距和时长。组件按底色与状态切换，资源名用「组件_部位_状态_版本」。常驻 UI 与登录场景分图集，离开登录释放背景与粒子。</li>
+<li><strong>动效成本</strong>　只在云边或选中墨迹使用单通道遮罩 Shader，同屏最多一处动态晕染。禁用全屏实时模糊和逐控件独立材质。落叶用对象池，静态页停更，切后台暂停。</li>
+<li><strong>低档验证</strong>　目标机连续跑登录 60 秒，目标 30 fps，帧耗时第 95 百分位 ≤33.3 ms。超出先关粒子，再将晕染换预烘焙贴图，最后停视差。三次进出检查纹理与监听数量回落，保留交互反馈。</li>
+</ul>
+<h2 id="sec-8">08 主美验收单</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Do · 保留</th>
+<th>Don’t · 退回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纸心干净，湿墨停在边角，轮廓有起收</td>
+<td>廉价仿古黄纸、满屏祥云、统一做旧滤镜</td>
+</tr>
+<tr>
+<td>一圈细金指出当前动作，朱砂印只作落款</td>
+<td>厚重欧式边框、镀金浮雕、多重描边和霓虹光圈</td>
+</tr>
+<tr>
+<td>书法留给章名，功能字逐字可认</td>
+<td>密码提示用行草、数字跟着墨迹跳动、文字烘进底图</td>
+</tr>
+<tr>
+<td>亮街、暗巷、上界共用操作位置</td>
+<td>靠红绿区分成败、以特效遮住敌方起手</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<p><strong>样张验收</strong>　同一组控件并排放在墨底和纸底，切灰度辨认选中、错误和禁用。检查 16 组文字色与按钮两态，合成后逐项达标。缩至 390 宽能认出双柱护焰和眼形；遮去装饰仍找得到主操作。</p>
+<p><strong>实机验收</strong>　逐一测 320 × 568、390 × 844、430 × 932。开键盘、加长文案、叠平台胶囊，检查每个热区至少 44 × 44。走完「空密码 → 补填 → 显隐 → 连点登录 → 网络失败 → 重试成功」，只允许一个在途请求。再测低血、冷却、减少动态效果及后台恢复。</p>
+<p><strong>建议拍板</strong>　是否以「墨底操作、暖纸阅读、琥珀只点主操作」作为首轮样张基准？建议采用。确认后先做一张双底元件对照样，验证登录三行、心火圆钮、任务签与错误态，再决定是否扩展整套 UI。</p>
+  </article>
+
+  <footer class="doc-foot">
+    <div>本文档为 <code>docs/design/ui-style-v1.md</code> 的 H5 同步版（手机优先）。规则：所有策划案均保留 md 原稿，每次修改同步更新 H5。</div>
+    <div class="doc-delivery">生成时间：2026-12-31 21:16 · 生成脚本：<code>tools/build_h5.py</code> · 原稿：<a href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/ui-style-v1.md" target="_blank" rel="noopener">ui-style-v1.md</a></div>
+  </footer>
+</main>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="tocOverlay"></div>
+<aside id="tocDrawer" aria-label="目录">
+  <div class="toc-head">
+    <strong>目录</strong>
+    <button type="button" id="tocClose" aria-label="关闭目录">✕</button>
+  </div>
+  <div class="toc-sub">从武侠打到封神 · UI 风格设定 v1</div>
+  <nav class="toc-list" id="tocList">
+<a class="lv2" href="#sec-1" data-target="sec-1">01 一盏灯、一圈金、一方纸</a>
+<a class="lv3" href="#sec-1-1" data-target="sec-1-1">材质分配</a>
+<a class="lv2" href="#sec-2" data-target="sec-2">02 两套底色与文字实测</a>
+<a class="lv2" href="#sec-3" data-target="sec-3">03 字要有笔锋，也要认得快</a>
+<a class="lv2" href="#sec-4" data-target="sec-4">04 从登录到战斗的版面</a>
+<a class="lv3" href="#sec-4-1" data-target="sec-4-1">登录 v002 的落位</a>
+<a class="lv3" href="#sec-4-2" data-target="sec-4-2">任务册、弹窗与 HUD</a>
+<a class="lv2" href="#sec-5" data-target="sec-5">05 组件绘制与操作</a>
+<a class="lv2" href="#sec-6" data-target="sec-6">06 六态与过渡</a>
+<a class="lv2" href="#sec-7" data-target="sec-7">07 水墨资源与登录分层</a>
+<a class="lv3" href="#sec-7-1" data-target="sec-7-1">登录图层接口</a>
+<a class="lv3" href="#sec-7-2" data-target="sec-7-2">性能与维护</a>
+<a class="lv2" href="#sec-8" data-target="sec-8">08 主美验收单</a>
+  </nav>
+  <div class="toc-foot">
+    原稿：<a href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/ui-style-v1.md" target="_blank" rel="noopener">ui-style-v1.md</a><br>
+    <a href="../index.html">← 返回文档中心</a>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var body=document.body, btn=document.getElementById('tocBtn'), drawer=document.getElementById('tocDrawer');
+  var overlay=document.getElementById('tocOverlay'), closeBtn=document.getElementById('tocClose');
+  var tocLinks=Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+  function setToc(open){
+    if(open){body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');}
+    else{body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
+  }
+  btn.addEventListener('click',function(){setToc(!body.classList.contains('toc-open'));});
+  closeBtn.addEventListener('click',function(){setToc(false);});
+  overlay.addEventListener('click',function(){setToc(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setToc(false);}});
+  tocLinks.forEach(function(a){a.addEventListener('click',function(){setToc(false);});});
+
+  var progress=document.getElementById('progress'), toTop=document.getElementById('toTop');
+  var headings=[];
+  tocLinks.forEach(function(a){
+    var el=document.getElementById(a.getAttribute('data-target'));
+    if(el){headings.push({el:el,link:a});}
+  });
+  headings.sort(function(a,b){return a.el.offsetTop-b.el.offsetTop;});
+  function onScroll(){
+    var doc=document.documentElement, top=doc.scrollTop||body.scrollTop;
+    var h=doc.scrollHeight-doc.clientHeight;
+    progress.style.width=(h>0?(top/h*100):0)+'%';
+    if(top>520){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+    var current=null;
+    for(var i=0;i<headings.length;i++){
+      if(headings[i].el.getBoundingClientRect().top<=120){current=headings[i];}else{break;}
+    }
+    tocLinks.forEach(function(a){a.classList.remove('active');});
+    if(current){current.link.classList.add('active');}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  onScroll();
+})();
+</script>
+</body>
+</html>
