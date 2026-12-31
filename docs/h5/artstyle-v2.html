@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ecdc">
+<meta name="description" content="从武侠打到封神 · 美术画风方案 v2 —— dream_game 策划案 H5（md 原稿同步生成）">
+<title>从武侠打到封神 · 美术画风方案 v2</title>
+<style>
+:root{
+  --paper:#f4ecdc; --paper-2:#efe4cd; --card:#fffaf0cc; --bar:rgba(244,236,220,.86);
+  --ink:#2a1f18; --ink-soft:#5b4a3d; --muted:#8b7765; --line:rgba(70,45,25,.16);
+  --accent:#9c2b22; --accent-2:#c99a3d; --gold:#b98a2e;
+  --th-bg:#efe2c9; --stripe:#f8f1e2; --hl:#ead8b0;
+  --shadow:0 10px 30px rgba(70,45,25,.10);
+  --maxw:860px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#171310; --paper-2:#211a15; --card:#221b1599; --bar:rgba(23,19,16,.86);
+    --ink:#efe4d2; --ink-soft:#c9bba8; --muted:#9c8c7a; --line:rgba(255,255,255,.12);
+    --accent:#e0664f; --accent-2:#d6aa55; --gold:#d6aa55;
+    --th-bg:#2b211a; --stripe:#1f1813; --hl:#5a3d25;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 85% -5%, rgba(201,154,61,.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(156,43,34,.08), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(120,90,50,.025) 0 1px, transparent 1px 4px);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-size:16.5px; line-height:1.85; letter-spacing:.01em;
+  overflow-x:hidden;
+}
+a{color:var(--accent)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:80;transition:width .12s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:52px;z-index:70;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 14px;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink);text-decoration:none}
+.brand .mark{width:22px;height:22px;flex:0 0 auto;border:1.5px solid var(--accent);border-radius:5px;display:grid;place-items:center;font-family:serif;font-size:13px;color:var(--accent);line-height:1;transform:rotate(3deg)}
+.brand b{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:15px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.top-actions button, .top-actions a{
+  appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+  border-radius:999px;padding:6px 12px;font-size:13px;line-height:1;cursor:pointer;text-decoration:none;
+  font-family:inherit;min-height:32px;display:inline-flex;align-items:center;gap:5px;
+}
+.top-actions button:active{transform:scale(.97)}
+.hero{position:relative;max-width:var(--maxw);margin:0 auto;padding:104px 20px 34px;overflow:hidden}
+.hero-art{position:absolute;right:-8%;bottom:-6px;width:min(78vw,600px);opacity:.95;pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.32em;color:var(--accent);font-weight:600;text-transform:uppercase}
+.hero h1{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-weight:700;font-size:clamp(36px,9.5vw,64px);line-height:1.14;margin:14px 0 10px;letter-spacing:.03em;text-shadow:0 1px 0 rgba(255,255,255,.15)}
+.hero .sub{font-size:clamp(14px,3.8vw,17px);color:var(--muted);letter-spacing:.12em}
+.hero .tagline{margin:26px 0 0;padding-left:14px;border-left:2px solid var(--accent-2);font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(16px,4vw,19px);line-height:1.7;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:12px;color:var(--ink-soft);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;line-height:1.6}
+.hero .scroll-hint{margin-top:26px;font-size:12px;color:var(--muted);letter-spacing:.1em}
+.doc{max-width:var(--maxw);margin:0 auto;padding:6px 20px 40px}
+.doc h2{
+  font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:clamp(22px,5.4vw,30px);
+  line-height:1.35;margin:58px 0 16px;padding-top:22px;border-top:1px solid var(--line);
+  position:relative;scroll-margin-top:66px;
+}
+.doc h2::before{content:"";display:inline-block;width:6px;height:.82em;background:var(--accent);margin-right:10px;border-radius:2px;vertical-align:-.06em}
+.doc h3{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:clamp(18px,4.6vw,22px);line-height:1.45;margin:34px 0 10px;color:var(--accent);scroll-margin-top:66px}
+.doc p{margin:12px 0}
+.doc ul,.doc ol{padding-left:1.3em;margin:10px 0}
+.doc li{margin:6px 0}
+.doc li>p{margin:4px 0}
+.doc strong{font-weight:700;color:var(--ink);background:linear-gradient(transparent 62%,var(--hl) 0);padding:0 2px;border-radius:2px}
+.doc blockquote{margin:18px 0;padding:13px 16px;background:var(--card);border-left:3px solid var(--accent-2);border-radius:0 12px 12px 0;color:var(--ink-soft);font-size:.94em;box-shadow:var(--shadow)}
+.doc blockquote p{margin:6px 0}
+.doc hr{border:none;border-top:1px dashed var(--line);margin:36px 0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.doc table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.65}
+.doc th{background:var(--th-bg);text-align:left;font-weight:700;white-space:nowrap;color:var(--ink)}
+.doc th,.doc td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tr:last-child td{border-bottom:none}
+.doc tr:nth-child(even) td{background:var(--stripe)}
+.table-hint{font-size:12px;color:var(--muted);margin:2px 0 18px;padding-left:4px;display:none}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--th-bg);padding:1px 5px;border-radius:5px}
+.doc a{color:var(--accent);text-underline-offset:3px}
+.doc-delivery{font-size:12px;color:var(--muted);margin-top:8px}
+footer.doc-foot{max-width:var(--maxw);margin:0 auto;padding:26px 20px 56px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.9}
+footer.doc-foot a{color:var(--ink-soft)}
+#toTop{
+  position:fixed;right:14px;bottom:18px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:.2s;z-index:65;cursor:pointer;backdrop-filter:blur(8px);box-shadow:var(--shadow)
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#tocOverlay{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:.22s;z-index:74}
+#tocDrawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,350px);background:var(--paper);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:75;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18)}
+body.toc-open #tocOverlay{opacity:1;pointer-events:auto}
+body.toc-open #tocDrawer{transform:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px}
+.toc-head strong{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;letter-spacing:.06em}
+.toc-head button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.toc-sub{padding:0 18px 8px;font-size:12px;color:var(--muted)}
+.toc-list{flex:1;overflow-y:auto;padding:4px 12px 20px;-webkit-overflow-scrolling:touch}
+.toc-list a{display:block;text-decoration:none;padding:8px 10px;border-radius:9px;color:var(--ink-soft);font-size:13.5px;line-height:1.5}
+.toc-list a.lv2{font-weight:600;color:var(--ink);margin-top:3px}
+.toc-list a.lv3{padding-left:24px;font-size:12.5px;color:var(--muted)}
+.toc-list a.active{background:var(--th-bg);color:var(--accent)}
+.toc-foot{padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.toc-foot a{color:var(--ink-soft)}
+@media (max-width:560px){
+  body{font-size:15.5px;line-height:1.82}
+  .hero{padding:92px 18px 26px}
+  .doc{padding:2px 16px 34px}
+  .doc table{font-size:13px;min-width:520px}
+  .doc th,.doc td{padding:8px 10px}
+  .table-hint{display:block}
+  .hero-art{right:-24%;width:96vw;opacity:.8}
+  .top-actions .desk-only{display:none}
+}
+@media print{
+  .topbar,#progress,#toTop,#tocDrawer,#tocOverlay{display:none!important}
+  body{background:#fff;color:#111}
+  .hero{padding-top:24px}
+  .table-wrap{overflow:visible;box-shadow:none}
+  .doc table{min-width:0}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="文档中心">
+    <span class="mark">门</span><b>dream_game · 策划案</b>
+  </a>
+  <div class="top-actions">
+    <a class="desk-only" href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/artstyle-v2.md" target="_blank" rel="noopener">md 原稿</a>
+    <button type="button" id="tocBtn" aria-controls="tocDrawer" aria-expanded="false">☰ 目录</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--accent-2)" stop-opacity=".55"/>
+          <stop offset="1" stop-color="var(--accent)" stop-opacity=".12"/>
+        </linearGradient>
+        <linearGradient id="mtG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--ink-soft)" stop-opacity=".20"/>
+          <stop offset="1" stop-color="var(--ink-soft)" stop-opacity=".03"/>
+        </linearGradient>
+      </defs>
+      <circle cx="940" cy="104" r="78" fill="url(#sunG)"/>
+      <path d="M0 322 L120 262 L228 308 L360 226 L470 300 L600 246 L720 312 L850 244 L980 314 L1110 262 L1200 300 L1200 420 L0 420 Z" fill="url(#mtG)"/>
+      <g fill="none" stroke="var(--accent-2)" stroke-opacity=".55" stroke-width="2">
+        <path d="M110 158 q40 -22 80 0 q34 -16 66 0"/><path d="M210 122 q30 -16 60 0"/><path d="M520 110 q46 -24 92 0 q30 -14 58 0"/>
+      </g>
+      <g transform="translate(868 46)" fill="var(--accent)" opacity=".72">
+        <rect x="0" y="126" width="14" height="226" rx="2"/>
+        <rect x="148" y="126" width="14" height="226" rx="2"/>
+        <path d="M-44 124 Q28 100 81 60 Q134 100 206 124 L191 137 Q126 116 81 84 Q36 116 -29 137 Z"/>
+        <rect x="-22" y="146" width="206" height="14" rx="2"/>
+        <rect x="20" y="168" width="122" height="10" rx="2" opacity=".75"/>
+        <path d="M30 178 q0 70 12 120" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-opacity=".8" stroke-dasharray="4 6"/>
+        <path d="M132 178 q0 70 -12 120" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-opacity=".8" stroke-dasharray="4 6"/>
+      </g>
+      <path d="M0 382 Q180 340 340 372 T700 366 T1030 376 T1200 356 L1200 420 L0 420 Z" fill="var(--ink)" opacity=".16"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="kicker">dream_game · 美术画风方案</div>
+      <h1>从武侠打到封神</h1>
+      <div class="sub">美术画风方案 v2</div>
+      <p class="tagline">凡人的终点，是神话的起点。<br>江湖之上，是神话。</p>
+      <div class="chips">
+        <span class="chip">版本 v2</span>
+        <span class="chip">2026-12-31</span>
+        <span class="chip">md + H5 双版本</span>
+        <span class="chip">约 9 分钟</span>
+        <span class="chip">6 个章节</span>
+      </div>
+      <div class="scroll-hint">向下滑动阅读 ↓</div>
+    </div>
+  </section>
+
+  <article class="doc" id="doc">
+<blockquote>
+<p>版本 v2 · 2026-12-31 · 主美建议稿<br>
+暮色丹青 × 古风水墨。沿用世界观 v4。v1 保留为历史，本版更新人马画法、两界用光和手机界面。</p>
+</blockquote>
+<h2 id="sec-1">01 归云镇 · 门板合上时，他出发了</h2>
+<p>檐下最后一家铺子正在上门板。灯芯一亮，照夜的耳朵先转向街口，少年提缰，赭带往后一甩。顺着白马的视线看过去，山顶还有一扇打不开的门。</p>
+<p><strong>人马保留写实骨架，表面改为二维墨线和分块设色。</strong> 让人相信少侠坐得稳，靠鞍上的重量、镫里的脚和蹄下的影。把逐根马毛、皮革微光和布料细纹留在 v1，空出来的地方给衣摆和缰绳。</p>
+<p><a href="https://github.com/yangshengjie2027/dream_game/blob/main/art/maps/maps_归云镇_水墨画风样张_v002.png" target="_blank" rel="noopener noreferrer">查看归云镇样张 v002 原图</a> · <a href="https://github.com/yangshengjie2027/dream_game/blob/main/art/maps/maps_归云镇_水墨画风样张_v001.png" target="_blank" rel="noopener noreferrer">对照 v001</a></p>
+<h3 id="sec-1-1">两张参考，分别学什么</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>可取之处</th>
+<th>融入时要避开</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明场庭院</td>
+<td>花冠连成暖色大面，桌凳用几笔交代手作感。人物外线利落，明暗交界清楚，脚下大块灰绿让动作好读。</td>
+<td>亮蓝光圈、火色特效和多组活动入口都在抢眼。归云镇只留一处近灯，摊货退到路沿。</td>
+</tr>
+<tr>
+<td>暗场殿内</td>
+<td>柱、栏、窗分出景深，几簇残烛沿地面排开，冷灰衣摆从暗墙上跳出来。</td>
+<td>黑柱与暗部人影易黏连，锁标成片，细字压在纹理上。保留地面灰阶，隐藏未开放按钮。</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<p>明暗是同一座镇子的两个时刻。进檐下时先收掉远景的暖色，马鼻和石阶还看得清。出巷时先亮远墙，再让整条街显色。两张私图只供观察，人物、图标、字形与镜头另行设计。</p>
+<h2 id="sec-2">02 人间九野 · 灯从屋里亮起来</h2>
+<p><strong>明街</strong>　先以瓦青铺檐、赭色铺墙，留出宽平的行走带。日光从街尾擦过肩头，白马身后放一块偏冷的深墙。暖树叶只成一簇，别让红叶和赭带相接。</p>
+<p><strong>暗巷与室内</strong>　近柱最深，中景墙面提一档，窗外远山再提一档。烛芯留纸白，灯罩染橙，灯下木榫只吃一小块暖边。对侧用天光托住马腹和暗衣，蹄影落在能看清转折的石板上。</p>
+<p><strong>心火变化</strong>　熄灯时，布幌和果摊先褪色，路面明度保持。复燃时先亮灯芯，再见掌柜指节、木柱和一小段马鬃，最后恢复街色。让玩家看清是谁家的灯亮了。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>基色</th>
+<th>光色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>街市和人马</td>
+<td>瓦青 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#475C66"></span> <code>#475C66</code>、墨褐 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#302B29"></span> <code>#302B29</code></td>
+<td>马身暖白 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#EDE3CF"></span> <code>#EDE3CF</code>、夕照 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#BF8057"></span> <code>#BF8057</code></td>
+</tr>
+<tr>
+<td>暗巷和心火</td>
+<td>檐紫 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#302936"></span> <code>#302936</code>、石灰 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#766D70"></span> <code>#766D70</code></td>
+<td>心火 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#FF752E"></span> <code>#FF752E</code>、赭带 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#A64330"></span> <code>#A64330</code></td>
+</tr>
+<tr>
+<td>上界和天门</td>
+<td>石青 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#23445B"></span> <code>#23445B</code>、冷铜 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#526365"></span> <code>#526365</code></td>
+<td>云白 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#DCE5DE"></span> <code>#DCE5DE</code>、哑金 <span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:1px solid #8888;border-radius:3px;background:#C59B48"></span> <code>#C59B48</code></td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<h2 id="sec-3">03 天门内外 · 同一笔画出两种尺度</h2>
+<p>街口灯架先给出双柱横梁。到山上，梁换成横锁，门底沉入云层，留一道窄金缝。心火重燃可让门缝略亮，横锁仍闭合，避免误导玩家以为已经能通行。</p>
+<p><strong>上界封神</strong>　镜头压低，斜街换成层层抬高的台基。立柱用硬直的石青长线，断口以干笔擦出冷铜，云气用湿墨吞掉下半截。近柱遮住一角，远柱只留灰形，御剑的人掠过柱影，观众才看得出神台有多高。</p>
+<p>光从云下反上来，先托亮衣摆和剑底。金线只走神位刻槽、门缝和横锁受光面。让横锁的阴影压过整排神位，关掉金光也能看出束缚。取九野的赭带、旧剑护手与鞘口缺痕延续身份，坐骑留在人间。</p>
+<h2 id="sec-4">04 人马与布景 · 线条分工</h2>
+<ul>
+<li><strong>少侠</strong>　自然身长，黑发束髻，靛青短打，开局不带门派徽记。肩、背、靴外沿用有轻重的墨褐线，衣褶约半粗，迎光处断笔。固有色上切一块主阴影，领口和握缰处补闭塞暗。面颊才用软笔转面。</li>
+<li><strong>照夜</strong>　先画胸廓与骨盆，再定鞍桥、膝和镫。颈肩允许一层薄涂，鬃尾归成几束，暗侧腿压灰。小跑按对角腿同步，逐对确认抬落，接地一侧的蹄影贴实。缰从手通到嚼口，不能穿过剑柄。</li>
+<li><strong>街景</strong>　前檐用枯笔压角，中景建筑先铺水粉色面再挑榫头，远山湿画并留纸白。减少马腿后面的砖缝，建筑竖线避开脸和马耳。动起来时前檐、路面、远山分层移动，落蹄点跟路面走。</li>
+</ul>
+<h2 id="sec-5">05 手机界面 · 一圈金线的用途</h2>
+<p>探索时常驻任务短签和必要操作，进入战斗才展开招式。手指常驻区避开马头、落蹄和敌方起手位置。平台胶囊按实际安全区留空。</p>
+<ul>
+<li><strong>控件</strong>　墨色圆底承托单个米白剪影。为心火画一枚双柱护焰纹，常态留缺口，按下金圈收紧，冷却用灰扇面回退，就绪时缺口合拢。锁定内容收入招式册，靠锁形与短说明交代。</li>
+<li><strong>字与底</strong>　场景名、章名用原创行书，任务和数值用清晰的常规字形，计时用等宽数字。明场加深局部墨底，暗场补一圈浅边。正文与底色对比度目标至少 4.5∶1，触控区建议至少 44 × 44 逻辑像素。</li>
+<li><strong>跨界</strong>　人间用旧铜和暖纸，上界换冷青底与刻金边。功能位置、图形轮廓和反馈节奏不动。登录沿用《从武侠打到封神》全名，标题落在云气留白处，避免遮住天门。</li>
+</ul>
+<h2 id="sec-6">06 样张复盘与拍板</h2>
+<p><strong>v002 已验证</strong>　白马侧腹的大面和四腿之间的空隙比 v001 清楚，近檐的烛灯、收铺人和右侧夕阳把同一条街的明暗串起来。人物与马的轮廓已经偏二维，保留了骑乘重量。</p>
+<p><strong>仍需收敛</strong>　人马占画高约六成半，作为气氛图可用，实机还要拉远。黑发接近深檐，建议背后挪入一片浅墙。远门横链偏细，缩小后容易看成普通悬索，需补一个简洁锁块。静帧不能验收完整小跑步态、暗室操作或上界辨识度。</p>
+<p><strong>建议拍板</strong>　是否以 v002 的墨线分色人马作为实机基准？建议采用，保留 v001 的自然比例。后续用同一骑姿缩至画高约四成，在亮街和暗巷各检查一次。手机宽 390 逻辑像素时，应能分开读出脸、缰绳与马头，灰度下仍能看清脚边路径。上界此次仅定文字方向。</p>
+  </article>
+
+  <footer class="doc-foot">
+    <div>本文档为 <code>docs/design/artstyle-v2.md</code> 的 H5 同步版（手机优先）。规则：所有策划案均保留 md 原稿，每次修改同步更新 H5。</div>
+    <div class="doc-delivery">生成时间：2026-12-31 20:55 · 生成脚本：<code>tools/build_h5.py</code> · 原稿：<a href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/artstyle-v2.md" target="_blank" rel="noopener">artstyle-v2.md</a></div>
+  </footer>
+</main>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="tocOverlay"></div>
+<aside id="tocDrawer" aria-label="目录">
+  <div class="toc-head">
+    <strong>目录</strong>
+    <button type="button" id="tocClose" aria-label="关闭目录">✕</button>
+  </div>
+  <div class="toc-sub">从武侠打到封神 · 美术画风方案 v2</div>
+  <nav class="toc-list" id="tocList">
+<a class="lv2" href="#sec-1" data-target="sec-1">01 归云镇 · 门板合上时，他出发了</a>
+<a class="lv3" href="#sec-1-1" data-target="sec-1-1">两张参考，分别学什么</a>
+<a class="lv2" href="#sec-2" data-target="sec-2">02 人间九野 · 灯从屋里亮起来</a>
+<a class="lv2" href="#sec-3" data-target="sec-3">03 天门内外 · 同一笔画出两种尺度</a>
+<a class="lv2" href="#sec-4" data-target="sec-4">04 人马与布景 · 线条分工</a>
+<a class="lv2" href="#sec-5" data-target="sec-5">05 手机界面 · 一圈金线的用途</a>
+<a class="lv2" href="#sec-6" data-target="sec-6">06 样张复盘与拍板</a>
+  </nav>
+  <div class="toc-foot">
+    原稿：<a href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/artstyle-v2.md" target="_blank" rel="noopener">artstyle-v2.md</a><br>
+    <a href="../index.html">← 返回文档中心</a>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var body=document.body, btn=document.getElementById('tocBtn'), drawer=document.getElementById('tocDrawer');
+  var overlay=document.getElementById('tocOverlay'), closeBtn=document.getElementById('tocClose');
+  var tocLinks=Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+  function setToc(open){
+    if(open){body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');}
+    else{body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
+  }
+  btn.addEventListener('click',function(){setToc(!body.classList.contains('toc-open'));});
+  closeBtn.addEventListener('click',function(){setToc(false);});
+  overlay.addEventListener('click',function(){setToc(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setToc(false);}});
+  tocLinks.forEach(function(a){a.addEventListener('click',function(){setToc(false);});});
+
+  var progress=document.getElementById('progress'), toTop=document.getElementById('toTop');
+  var headings=[];
+  tocLinks.forEach(function(a){
+    var el=document.getElementById(a.getAttribute('data-target'));
+    if(el){headings.push({el:el,link:a});}
+  });
+  headings.sort(function(a,b){return a.el.offsetTop-b.el.offsetTop;});
+  function onScroll(){
+    var doc=document.documentElement, top=doc.scrollTop||body.scrollTop;
+    var h=doc.scrollHeight-doc.clientHeight;
+    progress.style.width=(h>0?(top/h*100):0)+'%';
+    if(top>520){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+    var current=null;
+    for(var i=0;i<headings.length;i++){
+      if(headings[i].el.getBoundingClientRect().top<=120){current=headings[i];}else{break;}
+    }
+    tocLinks.forEach(function(a){a.classList.remove('active');});
+    if(current){current.link.classList.add('active');}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  onScroll();
+})();
+</script>
+</body>
+</html>
