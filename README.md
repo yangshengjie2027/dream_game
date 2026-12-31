@@ -45,6 +45,12 @@
 dream_game/
 ├── README.md
 ├── LICENSE
+├── art/
+│   ├── README.md
+│   ├── maps/            # 地图场景
+│   ├── ui/              # UI
+│   ├── characters/      # 角色
+│   └── animations/      # 动画
 ├── docs/
 │   ├── index.html       # H5 文档中心
 │   ├── design/          # 策划案 md 原稿（世界观、GDD、系统设计等）
