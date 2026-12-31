@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Dependencies & builds
+node_modules/
+dist/
+build/
+out/
+*.tsbuildinfo
+.cache/
+
+# Env & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs & temp
+*.log
+tmp/
+temp/
+coverage/
