@@ -39,6 +39,12 @@
 dream_game/
 ├── README.md
 ├── LICENSE
+├── art/
+│   ├── README.md
+│   ├── maps/            # 地图场景
+│   ├── ui/              # UI
+│   ├── characters/      # 角色
+│   └── animations/      # 动画
 ├── docs/
 │   └── design/          # 世界观、GDD、系统设计
 └── ...
