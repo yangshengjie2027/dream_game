@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ecdc">
+<meta name="description" content="从武侠打到封神 · 世界观策划案 v4（暂定名） —— dream_game 策划案 H5（md 原稿同步生成）">
+<title>从武侠打到封神 · 世界观策划案 v4（暂定名）</title>
+<style>
+:root{
+  --paper:#f4ecdc; --paper-2:#efe4cd; --card:#fffaf0cc; --bar:rgba(244,236,220,.86);
+  --ink:#2a1f18; --ink-soft:#5b4a3d; --muted:#8b7765; --line:rgba(70,45,25,.16);
+  --accent:#9c2b22; --accent-2:#c99a3d; --gold:#b98a2e;
+  --th-bg:#efe2c9; --stripe:#f8f1e2; --hl:#ead8b0;
+  --shadow:0 10px 30px rgba(70,45,25,.10);
+  --maxw:860px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#171310; --paper-2:#211a15; --card:#221b1599; --bar:rgba(23,19,16,.86);
+    --ink:#efe4d2; --ink-soft:#c9bba8; --muted:#9c8c7a; --line:rgba(255,255,255,.12);
+    --accent:#e0664f; --accent-2:#d6aa55; --gold:#d6aa55;
+    --th-bg:#2b211a; --stripe:#1f1813; --hl:#5a3d25;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 85% -5%, rgba(201,154,61,.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(156,43,34,.08), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(120,90,50,.025) 0 1px, transparent 1px 4px);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-size:16.5px; line-height:1.85; letter-spacing:.01em;
+  overflow-x:hidden;
+}
+a{color:var(--accent)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:80;transition:width .12s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:52px;z-index:70;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 14px;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink);text-decoration:none}
+.brand .mark{width:22px;height:22px;flex:0 0 auto;border:1.5px solid var(--accent);border-radius:5px;display:grid;place-items:center;font-family:serif;font-size:13px;color:var(--accent);line-height:1;transform:rotate(3deg)}
+.brand b{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:15px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.top-actions button, .top-actions a{
+  appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+  border-radius:999px;padding:6px 12px;font-size:13px;line-height:1;cursor:pointer;text-decoration:none;
+  font-family:inherit;min-height:32px;display:inline-flex;align-items:center;gap:5px;
+}
+.top-actions button:active{transform:scale(.97)}
+.hero{position:relative;max-width:var(--maxw);margin:0 auto;padding:104px 20px 34px;overflow:hidden}
+.hero-art{position:absolute;right:-8%;bottom:-6px;width:min(78vw,600px);opacity:.95;pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.32em;color:var(--accent);font-weight:600;text-transform:uppercase}
+.hero h1{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-weight:700;font-size:clamp(36px,9.5vw,64px);line-height:1.14;margin:14px 0 10px;letter-spacing:.03em;text-shadow:0 1px 0 rgba(255,255,255,.15)}
+.hero .sub{font-size:clamp(14px,3.8vw,17px);color:var(--muted);letter-spacing:.12em}
+.hero .tagline{margin:26px 0 0;padding-left:14px;border-left:2px solid var(--accent-2);font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(16px,4vw,19px);line-height:1.7;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:12px;color:var(--ink-soft);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;line-height:1.6}
+.hero .scroll-hint{margin-top:26px;font-size:12px;color:var(--muted);letter-spacing:.1em}
+.doc{max-width:var(--maxw);margin:0 auto;padding:6px 20px 40px}
+.doc h2{
+  font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:clamp(22px,5.4vw,30px);
+  line-height:1.35;margin:58px 0 16px;padding-top:22px;border-top:1px solid var(--line);
+  position:relative;scroll-margin-top:66px;
+}
+.doc h2::before{content:"";display:inline-block;width:6px;height:.82em;background:var(--accent);margin-right:10px;border-radius:2px;vertical-align:-.06em}
+.doc h3{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:clamp(18px,4.6vw,22px);line-height:1.45;margin:34px 0 10px;color:var(--accent);scroll-margin-top:66px}
+.doc p{margin:12px 0}
+.doc ul,.doc ol{padding-left:1.3em;margin:10px 0}
+.doc li{margin:6px 0}
+.doc li>p{margin:4px 0}
+.doc strong{font-weight:700;color:var(--ink);background:linear-gradient(transparent 62%,var(--hl) 0);padding:0 2px;border-radius:2px}
+.doc blockquote{margin:18px 0;padding:13px 16px;background:var(--card);border-left:3px solid var(--accent-2);border-radius:0 12px 12px 0;color:var(--ink-soft);font-size:.94em;box-shadow:var(--shadow)}
+.doc blockquote p{margin:6px 0}
+.doc hr{border:none;border-top:1px dashed var(--line);margin:36px 0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.doc table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.65}
+.doc th{background:var(--th-bg);text-align:left;font-weight:700;white-space:nowrap;color:var(--ink)}
+.doc th,.doc td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tr:last-child td{border-bottom:none}
+.doc tr:nth-child(even) td{background:var(--stripe)}
+.table-hint{font-size:12px;color:var(--muted);margin:2px 0 18px;padding-left:4px;display:none}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--th-bg);padding:1px 5px;border-radius:5px}
+.doc a{color:var(--accent);text-underline-offset:3px}
+.doc-delivery{font-size:12px;color:var(--muted);margin-top:8px}
+footer.doc-foot{max-width:var(--maxw);margin:0 auto;padding:26px 20px 56px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.9}
+footer.doc-foot a{color:var(--ink-soft)}
+#toTop{
+  position:fixed;right:14px;bottom:18px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:.2s;z-index:65;cursor:pointer;backdrop-filter:blur(8px);box-shadow:var(--shadow)
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#tocOverlay{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:.22s;z-index:74}
+#tocDrawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,350px);background:var(--paper);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:75;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18)}
+body.toc-open #tocOverlay{opacity:1;pointer-events:auto}
+body.toc-open #tocDrawer{transform:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px}
+.toc-head strong{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;letter-spacing:.06em}
+.toc-head button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.toc-sub{padding:0 18px 8px;font-size:12px;color:var(--muted)}
+.toc-list{flex:1;overflow-y:auto;padding:4px 12px 20px;-webkit-overflow-scrolling:touch}
+.toc-list a{display:block;text-decoration:none;padding:8px 10px;border-radius:9px;color:var(--ink-soft);font-size:13.5px;line-height:1.5}
+.toc-list a.lv2{font-weight:600;color:var(--ink);margin-top:3px}
+.toc-list a.lv3{padding-left:24px;font-size:12.5px;color:var(--muted)}
+.toc-list a.active{background:var(--th-bg);color:var(--accent)}
+.toc-foot{padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.toc-foot a{color:var(--ink-soft)}
+@media (max-width:560px){
+  body{font-size:15.5px;line-height:1.82}
+  .hero{padding:92px 18px 26px}
+  .doc{padding:2px 16px 34px}
+  .doc table{font-size:13px;min-width:520px}
+  .doc th,.doc td{padding:8px 10px}
+  .table-hint{display:block}
+  .hero-art{right:-24%;width:96vw;opacity:.8}
+  .top-actions .desk-only{display:none}
+}
+@media print{
+  .topbar,#progress,#toTop,#tocDrawer,#tocOverlay{display:none!important}
+  body{background:#fff;color:#111}
+  .hero{padding-top:24px}
+  .table-wrap{overflow:visible;box-shadow:none}
+  .doc table{min-width:0}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="文档中心">
+    <span class="mark">门</span><b>dream_game · 策划案</b>
+  </a>
+  <div class="top-actions">
+    <a class="desk-only" href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/worldview-v4.md" target="_blank" rel="noopener">md 原稿</a>
+    <button type="button" id="tocBtn" aria-controls="tocDrawer" aria-expanded="false">☰ 目录</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--accent-2)" stop-opacity=".55"/>
+          <stop offset="1" stop-color="var(--accent)" stop-opacity=".12"/>
+        </linearGradient>
+        <linearGradient id="mtG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--ink-soft)" stop-opacity=".20"/>
+          <stop offset="1" stop-color="var(--ink-soft)" stop-opacity=".03"/>
+        </linearGradient>
+      </defs>
+      <circle cx="940" cy="104" r="78" fill="url(#sunG)"/>
+      <path d="M0 322 L120 262 L228 308 L360 226 L470 300 L600 246 L720 312 L850 244 L980 314 L1110 262 L1200 300 L1200 420 L0 420 Z" fill="url(#mtG)"/>
+      <g fill="none" stroke="var(--accent-2)" stroke-opacity=".55" stroke-width="2">
+        <path d="M110 158 q40 -22 80 0 q34 -16 66 0"/><path d="M210 122 q30 -16 60 0"/><path d="M520 110 q46 -24 92 0 q30 -14 58 0"/>
+      </g>
+      <g transform="translate(868 46)" fill="var(--accent)" opacity=".72">
+        <rect x="0" y="126" width="14" height="226" rx="2"/>
+        <rect x="148" y="126" width="14" height="226" rx="2"/>
+        <path d="M-44 124 Q28 100 81 60 Q134 100 206 124 L191 137 Q126 116 81 84 Q36 116 -29 137 Z"/>
+        <rect x="-22" y="146" width="206" height="14" rx="2"/>
+        <rect x="20" y="168" width="122" height="10" rx="2" opacity=".75"/>
+        <path d="M30 178 q0 70 12 120" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-opacity=".8" stroke-dasharray="4 6"/>
+        <path d="M132 178 q0 70 -12 120" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-opacity=".8" stroke-dasharray="4 6"/>
+      </g>
+      <path d="M0 382 Q180 340 340 372 T700 366 T1030 376 T1200 356 L1200 420 L0 420 Z" fill="var(--ink)" opacity=".16"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="kicker">dream_game · 世界观策划案</div>
+      <h1>从武侠打到封神</h1>
+      <div class="sub">世界观策划案 v4（暂定名）</div>
+      <p class="tagline">凡人的终点，是神话的起点。<br>江湖之上，是神话。</p>
+      <div class="chips">
+        <span class="chip">版本 v4</span>
+        <span class="chip">2026-12-31</span>
+        <span class="chip">md + H5 双版本</span>
+        <span class="chip">约 22 分钟</span>
+        <span class="chip">11 个章节</span>
+      </div>
+      <div class="scroll-hint">向下滑动阅读 ↓</div>
+    </div>
+  </section>
+
+  <article class="doc" id="doc">
+<blockquote>
+<p>版本 v4 · 2026-12-31 · 工作暂定名《从武侠打到封神》（曾用名《十八岁的江湖》已弃用；正式商业名以后再定）· 在 v3 基础上修改：<strong>创角只选男女形象、不选门派</strong>；<strong>拜师入门放到主线</strong>；主门派改为<strong>少林 / 武当 / 峨眉 / 丐帮 / 唐门 / 五毒</strong>等传统门派；v2/v3 自创四派改为<strong>隐世支线</strong>（青崖剑宗 / 镇岳刀门 / 听雨楼 / 百草谷）；Demo 主线改为“无门派开局 → 主线拜师三选一”。
+文档规范：md 为原稿（docs/design/），每次修改同步生成 H5 版（docs/h5/，手机可看）；运行 <code>python3 tools/build_h5.py docs/design/worldview-v4.md</code> 重新生成。
+说明：本版仍为提案，没有改动任何项目文件或 Bot 配置。</p>
+</blockquote>
+<h2>0. 一页看懂</h2>
+<ul>
+<li><strong>一句话</strong>：2026 年，36 岁社畜林越打开十八年前没打完的旧端游《故梦》，穿进纯武侠位面「九野」；人间武学顶点是「陆地神仙」，可天门被上界封死。他骑着白马照夜、马踏江湖、点亮心火，一路打上天门，门后是正在等他的封神神话位面。</li>
+<li><strong>双位面</strong>：人间·九野（纯武侠，上限陆地神仙）→ <strong>天门</strong> → 上界·三界（神话/封神位面，续写《封神之启缘》）。</li>
+<li><strong>创角/门派</strong>：创角只选男女形象（可选预设外观，不选门派、职业、属性）；开局是无门派少侠，<strong>主线中拜入少林 / 武当 / 峨眉</strong>（后续开放丐帮 / 唐门 / 五毒）。自创四派只做<strong>隐世支线/隐藏传承</strong>。</li>
+<li><strong>移动</strong>：<strong>人间骑马，天上御剑。</strong> 下界坐骑保留初代剑侠那套经典名马气质（照夜玉狮子、乌骓、汗血宝马、赤兔、乌云踏雪、绝影、的卢）；飞升后改为御剑飞行 / 法宝飞行。</li>
+<li><strong>跨界</strong>：上界不能自由下凡，只能使用限时氪金道具「<strong>思凡令</strong>」；首次飞升送 1 张体验。</li>
+<li><strong>主题</strong>：怀旧 + 少年气 + 马踏江湖；“凡人的终点，是神话的起点。”</li>
+</ul>
+<h2>1. v3 → v4 改了什么</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>v4 修改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创角</td>
+<td>删除“选门派/选职业/选流派”；只选<strong>男/女形象</strong> + 名字（可换 2–3 套预设脸型/发型/发色，可随机）；10–15 秒完成；性别只影响外观与称呼，不影响强度，<strong>所有门派不限男女</strong></td>
+</tr>
+<tr>
+<td>门派归属</td>
+<td>拜师入门放进<strong>主线</strong>：开局是无门派少侠，用通用“江湖基础剑式”起步；第一章归云镇/心火事件后，主线三选一拜师（少林/武当/峨眉）；第二章定流派</td>
+</tr>
+<tr>
+<td>主门派</td>
+<td>少林、武当、峨眉（第一章三选一）+ 丐帮、唐门、五毒（后续州/第二季开放）；每个门派 2 个流派</td>
+</tr>
+<tr>
+<td>自创四派</td>
+<td>青崖剑宗、镇岳刀门、听雨楼、百草谷 → <strong>隐世四脉/支线</strong>：不做新手主门派，只做支线、奇遇、副本、隐藏传承；玩家不需要先背设定才能玩主线</td>
+</tr>
+<tr>
+<td>Demo</td>
+<td>第一章改为：创角选男女 → 无门派开局 → 主线拜师三选一（少林·棍 / 武当·剑 / 峨眉·剑，各 1 个代表流派）→ 青崖岭 → 青崖剑冢（隐世支线）→ 心火争夺战</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<h2>2. 双位面设定（速览）</h2>
+<h3>2.1 两界总览</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>位面一：人间·九野（纯武侠）</th>
+<th>位面二：上界·三界（神话·封神位面）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>纯武侠，武学最高到<strong>陆地神仙</strong></td>
+<td>封神世界：仙神、法宝、神通、神位</td>
+</tr>
+<tr>
+<td>境界上限</td>
+<td>陆地神仙（凡人顶点）</td>
+<td>人仙 → 地仙 → 天仙 → 真仙 → 金仙 → 太乙金仙 → 大罗金仙 → 混元/圣人（逐版本开）</td>
+</tr>
+<tr>
+<td>移动方式</td>
+<td><strong>经典名马坐骑 + 马战</strong>（照夜玉狮子等）</td>
+<td><strong>御剑飞行 + 法宝飞行</strong></td>
+</tr>
+<tr>
+<td>主要势力</td>
+<td>少林、武当、峨眉、丐帮、唐门、五毒六大派；隐世四脉（青崖剑宗/镇岳刀门/听雨楼/百草谷）；天外楼（上界代理）；少年游/守灯盟</td>
+<td>天庭与封神榜体系、阐教/截教旧部、四海龙宫、陈塘关、西岐、朝歌；哪吒、小龙女、杨戬、姜子牙等</td>
+</tr>
+<tr>
+<td>核心矛盾</td>
+<td>天门被封、武者无路；江湖被“安稳”驯化，心火将熄；林越要成为陆地神仙、重开天门</td>
+<td>封神榜成了神位枷锁；上界收割下界心火；林越踏天门而来，与旧友“再封一次神”</td>
+</tr>
+<tr>
+<td>视觉</td>
+<td>怀旧写实国风；灰白→彩色（心火点亮）；白马、长街、雪原、落日、天际天门</td>
+<td>神话国风；云海天门、金红/青金、浮空仙宫、三界奇观、封神台</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<ul>
+<li><strong>天门</strong>是唯一通道：凡人巅峰“开天门”飞升；飞升后<strong>不能自由下凡</strong>（详见 §4.3）。</li>
+<li><strong>心火</strong> = 少年气 = 人间愿力/香火。上界靠它养封神榜；下界心火被收则江湖失色。林越来自 2026 年的另一世界，心火不在三界账上，是唯一变量。</li>
+<li><strong>飞升不重开号</strong>：角色、装备、帮会、好友带入上界；武学化为仙道根基；解锁仙道境界、御剑/法宝、神将等新养成。“凡人的终点，是神话的起点。”</li>
+<li><strong>穿越入口</strong>：2026 雨夜，旧电脑里的《故梦》怀旧服（旧号「白马」、家族「少年游」）；第一次真正踏进这个世界。</li>
+</ul>
+<h3>2.2 神话位面续写《封神之启缘》（承接旧作）</h3>
+<ul>
+<li>旧作《封神之启缘》（版号名《仙魔神域》，Cocos 客户端 + Node 服务端，约 35G 素材/备份）主线：太上老君弟子“小师叔”协助哪吒闹四海、闯炼狱、莲花重塑 → 找姜子牙、杨戬、小龙女 → 伐纣（九龙镇、梅山镇、佳梦关、青龙关、朝歌）→ 诛纣王，结尾停在“未完待续”。</li>
+<li>旧项目现成接口：<strong>天门、封神台、封神榜、封神残卷、请仙</strong>；三界、陈塘关、龙宫、西岐、朝歌、昆仑等地图；炼妖、道行、炼器、占卜祈福、战队 PVE 秘境、离线放置挂机等系统。</li>
+<li><strong>新篇从“诛纣王、封神大典”切入</strong>：封神榜不是奖赏，而是“天外天”用来绑定神、收割下界心火的枷锁；哪吒不服天命、杨戬被天规夹住、小龙女被龙宫神职困住，他们要掀桌；林越骑着白马踏开天门，成了唯一“不在榜上”的变量。</li>
+<li><strong>主线：第二次封神</strong>——“第一次封神，凡人成神；第二次封神，神仙做回人。”</li>
+<li><strong>旧作主角“小师叔”三选一（暂缓）</strong>：①失踪的前辈/引路人（稳）；②<strong>林越＝小师叔的转世/失忆身</strong>（最燃，推荐；哪吒、小龙女、杨戬见到他会说“师叔，你回来了”）；③双主角（小师叔仍在，同框）。——<strong>这一项先放一边，不急着定</strong>。</li>
+<li><strong>续写开篇三选一</strong>：A 封神大典篇（推荐）；B 千年之后篇；C 你原来的后续大纲。</li>
+</ul>
+<h2>3. 开局即见天门：让玩家第一分钟就感到“不止一个位面”</h2>
+<h3>3.1 设计目标</h3>
+<p><strong>进游戏 3 分钟，玩家必须接收到三件事：</strong>
+1. 眼前是纯武侠：马、剑、门派、陆地神仙、少年气；
+2. 天上有门、门后有更大的世界：天门、仙宫剪影、封神传闻；
+3. 现在上不去，但“开天门”就是终极目标：境界天梯、飞升榜、第一章结尾的上界异象。</p>
+<p><strong>原则</strong>：不靠大段旁白教学，靠“<strong>抬头可见 + 面板可查 + NPC 会提</strong>”三重重复；前 30 分钟出现至少 5 次天门/上界意象；第一章结尾给封神剪影。</p>
+<h3>3.2 开局时间轴（8 个触点）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>玩家看到/听到/点到</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15 秒 · 创角</td>
+<td>背景：半屏人间山河 + 半屏云海巨门（天门被锁链缠住，门缝透仙光/仙宫剪影）；只选男/女形象与名字；标语“凡人的终点，是神话的起点”</td>
+<td>第一眼知道有两个世界；创角极简</td>
+</tr>
+<tr>
+<td>15–60 秒 · 开场动画</td>
+<td>2026 雨夜→旧箱子里的 18 岁画马与《故梦》旧点卡→点击进入→<strong>穿越云海</strong>：镜头拉升，头顶是巨大的天门与锁链，门缝里一闪而过封神剪影（风火轮/三尖两刃刀/龙影）→被吸进下界，落在归云镇外；字幕“江湖之上，是神话”</td>
+<td>用穿越镜头把两界打通</td>
+</tr>
+<tr>
+<td>1–3 分钟 · 归云镇</td>
+<td>落地抬头——<strong>天门常驻天空</strong>；镇口“登天台”遗迹 + 飞升碑（刻着历代飞升者名字，最近一个名字被抹掉了）；小满：“等你到了陆地神仙，就能开天门啦！”</td>
+<td>把天门变成可触摸的场景</td>
+</tr>
+<tr>
+<td>3–8 分钟 · 镇内</td>
+<td>说书人讲封神（哪吒闹海/杨戬劈山/姜子牙封神）；孩子玩“哪吒打龙”；天外楼告示“妄议天门者罚”；沈青梧：“天门早封了，陆地神仙就是尽头——认命吧”；首次打开<strong>境界天梯</strong>：陆地神仙 →【开天门】→ 人仙→地仙→…（后段云雾遮罩/问号，但名字可见）；角色面板：“位面：人间·九野（上界未解锁）”</td>
+<td>世界观 + 成长目标同时立住</td>
+</tr>
+<tr>
+<td>8–15 分钟 · 青崖岭/剑冢</td>
+<td>守灯人背影：“你终于回来了”；“飞升榜”虚位以待；上界神将图鉴里哪吒/杨戬/小龙女的剪影（标注“飞升后可见”）</td>
+<td>让玩家看见“够不着的大内容”</td>
+</tr>
+<tr>
+<td>15–20 分钟 · 心火争夺战/结尾</td>
+<td>心火灯重燃→天门震动、云开一线，风火轮/三尖两刃刀/龙影一闪；一声低语：“下界……有人在点灯？”；守灯人：“上去吧，上面那场仗，咱们十八年前就没打完。”结束卡：“凡人的终点，是神话的起点。”+<strong>飞升解锁的六个剪影格</strong>：御剑飞行、法宝飞行、仙职神通、神将、封神台、三界战场</td>
+<td>Demo 收尾也要让人想开天门</td>
+</tr>
+<tr>
+<td>首个飞升事件（全服）</td>
+<td>全服公告 + 下界天空异象 + 仙乐 + 飞升碑刻名；全服玩家抬头看见有人踏天门而上；短视频/直播爆点</td>
+<td>把“飞升”变成全服事件</td>
+</tr>
+<tr>
+<td>买量素材</td>
+<td>15 秒三镜：镜一 36 岁社畜/18 岁画的马；镜二 白马少年抬头，天空巨门；镜三 御剑穿云/封神剪影。文案：“人间骑马，天上御剑”“凡人的终点，是神话的起点”</td>
+<td>素材第一眼就有“两个世界”</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<h3>3.3 上界“大玩法大空间”（先预告、后开放）</h3>
+<p>在第一章/前期只用“剪影、图鉴、传闻、预告”出现，形成“看得见、够不着”的钩子：</p>
+<ul>
+<li><strong>移动</strong>：御剑飞行、法宝飞行；云海立体大地图、浮空岛、天门航线、空中竞速/云海押镖；</li>
+<li><strong>养成</strong>：仙道境界、仙职/神通、法宝炼器、道行、神将/仙宠（哪吒、小龙女、杨戬等）；</li>
+<li><strong>玩法</strong>：封神台 PVP、三界战场、封神榜/神位、龙宫/陈塘关/西岐/朝歌/昆仑等旧作地图、旧作经典玩法回归（炼妖、占卜祈福、战队 PVE 秘境等）；</li>
+<li><strong>剧情</strong>：第二次封神、旧作角色重逢、封神榜真相；再往上还有“天外天”的终极悬念。</li>
+</ul>
+<h3>3.4 验收标准</h3>
+<ul>
+<li>进游戏 3 分钟后问玩家“这游戏只有人间吗？”——他应回答：“不，天上有门，后面是神仙/封神的世界。”</li>
+<li>前 30 分钟至少 5 次天门/上界意象；第一章结束时 80% 玩家能说出“陆地神仙 → 开天门 → 上界”。</li>
+</ul>
+<h2>4. 坐骑与飞行：人间骑马，天上御剑</h2>
+<h3>4.1 人间界：经典名马谱系（保留初代剑侠的味）</h3>
+<ul>
+<li><strong>经典名马</strong>：<strong>照夜玉狮子</strong>（纯白千里马、四蹄如雪、干净神骏——主角照夜的最终形态/本命坐骑）、<strong>乌骓</strong>、<strong>汗血宝马</strong>、<strong>赤兔</strong>、<strong>乌云踏雪</strong>、<strong>绝影</strong>、<strong>的卢</strong>（后续可加爪黄飞电/白龙驹等）。参考初代《剑侠世界》的经典坐骑名目与气质（<a href="https://jxsj.xoyo.com/show-3420-8355-1.html#1" target="_blank" rel="noopener noreferrer">官方坐骑页</a>、<a href="https://jxsj.17173.com/content/2008-11-08/1226128898.shtml#1" target="_blank" rel="noopener noreferrer">2008 年 90 良驹属性</a>）；<strong>美术全部重画</strong>，不照搬原游戏原画/模型/图标。</li>
+<li><strong>成长线</strong>：瘦马 → 良驹 → 名马 → 神驹；照夜：瘦马 → 白马 → 照夜玉狮子。</li>
+<li><strong>坐骑系统</strong>：跑速/属性/技能（冲锋、踏阵、嘶鸣、加速）；马鞍/马铠/铃铛等外观；主词条克制，不做数值碾压（照顾 30+ 玩家的反付费碾压心态）。</li>
+<li><strong>玩法</strong>：大世界骑乘、马战冲锋、押镖、赛马、帮会骑兵战、马踏江湖（骑乘冲锋技能）；照夜有剧情/互动（喂草、抚摸、专属马鞍）。</li>
+<li><strong>视觉</strong>：白马、雪原、落日、长街；“马踏江湖”继续作为核心视觉符号。</li>
+</ul>
+<h3>4.2 飞升后：御剑飞行 + 法宝飞行（上界的移动与探索平台）</h3>
+<ul>
+<li><strong>飞升瞬间</strong>：天门开，照夜止步于天门之下——凡马不能登天。“它送你到门口，剩下的路你自己飞。”想回来骑它？——思凡令。</li>
+<li><strong>御剑</strong>：本命飞剑（速度/机动/剑气），可成长、可换外观；御剑穿云、飞行竞速、后续空战。</li>
+<li><strong>法宝飞行</strong>：仙葫、飞舟、云辇、仙鹤、莲台、羽扇等封神味法宝；比御剑更稳、可载人/双人共乘（社交与排面）。</li>
+<li><strong>上界地图</strong>：立体垂直空间——云海、浮空岛、天门、仙宫、三界；飞行是探索、采集、事件、空战、云海押镖的载体，不是坐骑皮肤。</li>
+<li><strong>照夜的后续</strong>：默认留在人间；保留“特殊剧情觉醒龙马/天马”的终极彩蛋，但默认不抢“御剑/法宝飞行”的戏。</li>
+</ul>
+<h3>4.3 上界不可自由下凡：思凡令（限时氪金道具）</h3>
+<p><strong>规则（按你的要求设计）</strong></p>
+<ul>
+<li>飞升后默认无法返回下界；下界→上界只有飞升；上界→下界必须使用「<strong>思凡令</strong>」（氪金道具，限时）。</li>
+<li><strong>档位建议</strong>：30 分钟 / 60 分钟 / 120 分钟（小令/大令/至尊令）；使用后倒计时；可提前返回上界；时间到自动被仙光接引回上界，并在下界留下“仙迹”；每日/每周使用次数上限；离线计时建议暂停（不浪费体验）。</li>
+<li><strong>主题</strong>：神仙思凡下界——“上面什么都有，就是没有人味”。下界=旧友、照夜、烟火、帮会；与“第二次封神：神仙做回人”主题同构。</li>
+<li><strong>下界期间规则</strong>：</li>
+<li><strong>天道压制</strong>：上界修为压制到下界可承受范围，关闭对低境界玩家的强制 PK，保护下界生态；</li>
+<li><strong>收益限制</strong>：下界产出以情谊、香火、纪念、外观为主，不产上界战力资源，不能带高阶资源下界套利；</li>
+<li><strong>能做什么</strong>：见旧友、帮会活动、婚礼/聚会、拍照、带新人、旧副本（等级同步）、骑回照夜与经典名马、留下“仙迹”；可给下界好友带少量不破坏平衡的小礼物；</li>
+<li><strong>排面</strong>：下界系统公告“XX 仙人下凡”，仙光、称号、专属特效——社交付费。</li>
+<li><strong>公平与商业化</strong>：</li>
+<li>只卖“限时下界体验、排面、情感”，不绑战力、不卡主线（延续《天下万象》“付费克制”赢 30+ 口碑的思路）；</li>
+<li>首次飞升送 1 张体验令，先尝到“下凡见故人”的甜头；活动/帮会/节日少量产出；月卡/礼包可搭赠；具体价格与次数由你定；未成年人/消费提示按平台合规。</li>
+<li>好友/帮会/情缘跨两界保留，免费跨屏聊天/限量赠礼；避免“飞升=失去朋友”；下凡令是回去看他们，不是唯一沟通方式。</li>
+<li><strong>飞升前告知 + 告别仪式</strong>：弹窗明确“飞升后不可自由下凡，下界需思凡令/限时”；建议飞升前一次“告别巡游”——骑照夜逛旧地图、与旧友合影、帮会送行；情绪价值 + UGC 传播。</li>
+</ul>
+<h3>4.4 对服务端的新模块（记下来给后续技术盘点）</h3>
+<ol>
+<li>双位面角色状态与数据迁移 / 飞升转生；</li>
+<li>两套移动系统：人间坐骑 + 上界御剑/法宝飞行；上界立体地图/云海；</li>
+<li>思凡令：道具库存、限时状态、位面切换、计时/强制召回、下界收益与 PK 规则；</li>
+<li>社交关系跨两界、帮会/频道互通、免费跨屏聊天；</li>
+<li>首个飞升者全服事件广播、天门异象、飞升碑；</li>
+<li>商业化：道具/礼包/月卡接口。</li>
+</ol>
+<h2>5. 创角与门派</h2>
+<h3>5.1 创角：只选男女形象，不选门派</h3>
+<ul>
+<li><strong>流程</strong>：登录 → 选<strong>男/女形象</strong>（2–3 套预设脸型/发型/发色，可随机）→ 起名 → 开场动画。<strong>不选门派、不选职业、不选属性、不选流派</strong>，10–15 秒完成。</li>
+<li><strong>性别只影响外观与称呼</strong>（少侠/女侠），不影响数值与强度；<strong>所有门派不限男女</strong>（少林收俗家弟子、峨眉男女弟子都有，不做性别门槛）。</li>
+<li><strong>开局身份</strong>：无门派少侠，只有通用基础武学「江湖基础剑式」（1 普攻 + 3 技能）+ 照夜 + 心火；足够打完第一章前半段。</li>
+<li><strong>外观后续</strong>：脸型/发型/发色/时装可在游戏内（含付费）扩展，创角不设门槛。</li>
+<li><strong>创角界面</strong>：半屏人间山河 + 半屏云海天门（锁链封门、仙光）；标语“凡人的终点，是神话的起点”。</li>
+</ul>
+<h3>5.2 主门派：传统六派，主线拜师</h3>
+<p><strong>设计原则</strong>：门派名用玩家自带认知的传统门派（少林/武当/峨眉/丐帮/唐门/五毒），武学原型一看就懂，零学习成本；每个门派 2 个流派、定位清晰；<strong>自创门派不再做主门派</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>门派</th>
+<th>记忆点（一句话）</th>
+<th>流派 A</th>
+<th>流派 B</th>
+<th>团队定位</th>
+<th>主线/两界关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>少林</strong></td>
+<td>天下武功出少林：棍扫一片、金刚不坏</td>
+<td>棍少林（群攻/控制/防御）</td>
+<td>拳少林（连击/爆发/近战）</td>
+<td>坦克/近战输出</td>
+<td>归云镇行脚僧“了尘”查心火失窃；藏经阁藏一页《封神残卷》，记载天门与封神榜</td>
+</tr>
+<tr>
+<td><strong>武当</strong></td>
+<td>太极剑，以柔克刚</td>
+<td>剑武当（近战连击/借力反击）</td>
+<td>气武当（内功远程/护盾/控场）</td>
+<td>近战/远程均衡</td>
+<td>武当道长“清和”查天外楼；金顶“问天台”可望天门</td>
+</tr>
+<tr>
+<td><strong>峨眉</strong></td>
+<td>剑法 + 医术，救人也杀人</td>
+<td>剑峨眉（突进/暴击）</td>
+<td>医峨眉（治疗/护盾/增益）</td>
+<td>近战输出/治疗</td>
+<td>峨眉女侠“静姝”行医归云镇；金顶“照天镜”偶尔映出上界</td>
+</tr>
+<tr>
+<td><strong>丐帮</strong></td>
+<td>降龙掌/打狗棒；消息最灵通</td>
+<td>掌丐（连击/爆发）</td>
+<td>棍丐（群攻/控制）</td>
+<td>近战输出/控制</td>
+<td>江湖情报网 + 帮会/兄弟团线，和“少年游”天然契合</td>
+</tr>
+<tr>
+<td><strong>唐门</strong></td>
+<td>暗器、机关、毒；千金一诺</td>
+<td>袖箭唐门（远程爆发/毒）</td>
+<td>机关唐门（陷阱/傀儡/控场）</td>
+<td>远程输出/控场</td>
+<td>机关术对抗天外楼；与隐世支线“听雨楼”有旧怨/合作</td>
+</tr>
+<tr>
+<td><strong>五毒</strong></td>
+<td>南疆蛊毒；亦正亦邪</td>
+<td>毒五毒（持续/爆发）</td>
+<td>蛊五毒（召唤/控制）</td>
+<td>持续输出/召唤</td>
+<td>南疆线；“灰白化”之毒与心火相克，可解</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<ul>
+<li><strong>开放节奏</strong>：第一章主线三选一拜入<strong>少林 / 武当 / 峨眉</strong>；第二季/新州陆续开放<strong>丐帮 / 唐门 / 五毒</strong>；后续资料片再开明教/华山/昆仑等（暂不放进首发）。</li>
+<li><strong>拜师流程（主线节点）</strong>：
+  1. 开局无门派，用通用「江湖基础剑式」打第一章前半段；
+  2. 归云镇/心火事件中，少林了尘、武当清和、峨眉静姝三位传人都在场；主角以无门派身份行侠、点亮心火，被三派长老/传人认可；
+  3. 主线<strong>拜师三选一</strong>：少林（棍少林）/ 武当（剑武当）/ 峨眉（剑峨眉）；有拜师演出（师父赠礼 + 本门心法 + 门派信物），立刻获得本门基础技能；
+  4. 第二章在师父指导下定<strong>流派</strong>（如少林选棍/拳、武当选剑/气、峨眉选剑/医）；正式版可做“转修/叛门奇遇”（付费/道具/冷却），Demo 不做；
+  5. 后续州开放丐帮/唐门/五毒，可在对应城市主线拜师。</li>
+<li><strong>三派与天门</strong>：少林藏经阁《封神残卷》、武当金顶问天台、峨眉金顶照天镜——三派都是“天门传说”的守护者；天外楼一直想收编三派。三派立场不同：少林稳、武当查、峨眉救。</li>
+<li><strong>Demo 范围建议</strong>：三派各先做 <strong>1 个代表流派</strong>（少林·棍少林、武当·剑武当、峨眉·剑峨眉），4 个技能；第二流派与其余三派放正式版/后续章节，控制 Demo 体量。</li>
+</ul>
+<h3>5.3 隐世支线：自创四派的新位置（不做主门派）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>隐世支线</th>
+<th>定位</th>
+<th>在故事里的作用</th>
+<th>可给奖励</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>青崖剑宗</strong></td>
+<td>十八年前被天外楼除名的旧剑派，只剩剑冢</td>
+<td>第一章副本《青崖剑冢》、守灯人、主角 18 岁旧号「白马」的师门（旧号情怀线）；隐世传承</td>
+<td>旧剑「少年游」、隐藏流派「少年游」（白马银鞍剑法/骑战）、天门线索</td>
+</tr>
+<tr>
+<td><strong>镇岳刀门</strong></td>
+<td>边镇镖行武人，刀盾 + 马战</td>
+<td>押镖/马战/帮会骑兵战支线；照夜玉狮子的马战传承</td>
+<td>马具/马战技能/盾刀奇遇</td>
+</tr>
+<tr>
+<td><strong>听雨楼</strong></td>
+<td>江湖情报与轻功隐士</td>
+<td>寻人/情报/轻功奇遇；偷听天外楼秘密</td>
+<td>轻功/隐藏任务/江湖秘闻</td>
+</tr>
+<tr>
+<td><strong>百草谷</strong></td>
+<td>山野医者，采药/炼丹</td>
+<td>采药/炼丹/救人心火支线</td>
+<td>药方/丹方/治疗道具</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<ul>
+<li>这四派保留名字与人物，但玩家不“入门派”，而是“遇奇遇、得传承、做支线”；<strong>不知道它们也能顺畅玩主线</strong>。</li>
+<li>青崖剑宗承担“旧号”“守灯人”“少年游隐藏流派”的怀旧线，是第一章副本和隐藏玩法的来源。</li>
+</ul>
+<h3>5.4 境界</h3>
+<ul>
+<li><strong>人间</strong>：初入江湖 → 三流 → 二流 → 一流 → 绝顶 → 宗师 → 大宗师 → <strong>陆地神仙</strong>（人间满级，可映射 1–100 级）。</li>
+<li><strong>飞升</strong>：陆地神仙巅峰 + 完成“开天门”事件 → 进入上界。</li>
+<li><strong>上界</strong>：人仙 → 地仙 → 天仙 → 真仙 → 金仙 → 太乙金仙 → 大罗金仙 → 混元/圣人（逐版本开放）。</li>
+</ul>
+<h3>5.5 世界观 ↔ 系统包装</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>世界观包装</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创角</td>
+<td>只选男/女形象；无门派少侠开局</td>
+</tr>
+<tr>
+<td>拜师</td>
+<td>主线章节节点（少林/武当/峨眉三选一；后续州开丐帮/唐门/五毒）</td>
+</tr>
+<tr>
+<td>隐世传承</td>
+<td>青崖剑宗/镇岳刀门/听雨楼/百草谷支线奇遇</td>
+</tr>
+<tr>
+<td>挂机/离线收益</td>
+<td>心火幻境·夜练（一人一马月下练剑）</td>
+</tr>
+<tr>
+<td>坐骑</td>
+<td>人间经典名马；照夜成长线</td>
+</tr>
+<tr>
+<td>飞行</td>
+<td>上界御剑 / 法宝；云海立体地图</td>
+</tr>
+<tr>
+<td>跨界</td>
+<td>思凡令（限时下凡）</td>
+</tr>
+<tr>
+<td>帮会/家族</td>
+<td>少年游 / 兄弟团（跨两界保留）</td>
+</tr>
+<tr>
+<td>赛季</td>
+<td>天门开阖 / 封神榜重排</td>
+</tr>
+<tr>
+<td>开新服</td>
+<td>点亮新州 / 新天开启</td>
+</tr>
+<tr>
+<td>旧世副本</td>
+<td>前尘旧事、封神旧事（旧作地图/剧情）</td>
+</tr>
+<tr>
+<td>排行榜</td>
+<td>江湖风云榜 / 心火榜 / 飞升榜 / 封神榜</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<h2>6. Demo 第一章《归云镇·白马》</h2>
+<p>范围：15–20 分钟；1 主城（归云镇）、1 野外（青崖岭）、1 副本（青崖剑冢）、1 场 10v10 阵营战；创角只选男女；开局无门派；<strong>主线中途三选一拜师</strong>（少林·棍少林 / 武当·剑武当 / 峨眉·剑峨眉，各先做 1 个代表流派）；不开放上界，只做“看得见”的天门与封神预告。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>段落</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:15</td>
+<td>创角</td>
+<td>选男/女形象 + 名字；背景半屏人间半屏天门；不选门派</td>
+</tr>
+<tr>
+<td>0:00–0:50</td>
+<td>序章·2026 雨夜 &amp; 穿越</td>
+<td>加班；旧箱子里的 18 岁画马（“马踏江湖”）与旧点卡；旧登录器亮起；穿越云海——头顶天门与锁链，门缝里封神剪影一闪；坠入归云镇外；字幕“江湖之上，是神话”</td>
+</tr>
+<tr>
+<td>0:50–6:00</td>
+<td>归云镇</td>
+<td>抬头见天门；登天台遗迹 + 飞升碑；说书人讲封神、孩子玩“哪吒打龙”；天外楼“封天门、收心火”告示；小满、柳三娘（白马面馆）、老周、小豆子；<strong>少林了尘、武当清和、峨眉静姝</strong>三派传人登场查“心火失窃”；后山遇瘦马照夜；教学：通用「江湖基础剑式」+ 心火幻境·夜练 + 天梯</td>
+</tr>
+<tr>
+<td>6:00–7:30</td>
+<td>主线·拜师三选一</td>
+<td>天外楼收编队提前来封镇夺灯；主角与小满、三派传人出手护镇；三派长老/传人认可主角心火 → <strong>拜师三选一：少林（了尘）/ 武当（清和）/ 峨眉（静姝）</strong> → 拜师演出 + 本门心法/信物 + 本门 4 技能；解锁门派面板</td>
+</tr>
+<tr>
+<td>7:30–11:00</td>
+<td>青崖岭</td>
+<td>骑马冲锋教学（照夜第一次带你冲阵）；天外楼收编差役/灰白傀儡；救村民；心火 +1；掉落/装备/强化；用本门技能实战</td>
+</tr>
+<tr>
+<td>11:00–15:00</td>
+<td>青崖剑冢（隐世支线副本）</td>
+<td>Boss「守剑傀儡」；获得旧剑「少年游」；守灯人背影：“你终于回来了”；揭示旧号「白马」的师门＝被除名的青崖剑宗（隐世四脉之一）；得到天门线索/心火灯芯</td>
+</tr>
+<tr>
+<td>15:00–20:00</td>
+<td>心火争夺战</td>
+<td>10v10 阵营战（AI 填充）；心火灯重燃、小镇恢复颜色；柳三娘亮枪：“少年游，还差十七个人”；沈青梧放话；<strong>天门震动、云开一线，风火轮/三尖两刃刀/龙影一闪；低语：“下界……有人在点灯？”</strong>；结束卡 + 飞升解锁六格剪影（御剑、法宝、仙职、神将、封神台、三界）；“第二章预告：流派进阶、丐帮/唐门/五毒、九野武会”</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<p><strong>验收点</strong>：10 秒内完成创角；3 分钟内 get 穿越/怀旧/天上有门；10 分钟内完成主线拜师（三选一）；记住门派、照夜、天门；前 20 分钟天门意象 ≥5 次；结束时想“开天门”。</p>
+<h2>7. 长线内容节奏</h2>
+<ul>
+<li><strong>第一季「少年游」</strong>（人间·青崖州）：归云镇、青崖岭、青崖剑冢、心火争夺战；拜师少林/武当/峨眉；冲陆地神仙。</li>
+<li><strong>第二季「开天门」</strong>：全服/个人飞升事件；天门开启；照夜止步天门；解锁御剑/法宝飞行；上界入口与云海地图开放；开放丐帮/唐门/五毒及流派进阶。</li>
+<li><strong>第三季「封神大典」</strong>：续写《封神之启缘》；哪吒、小龙女、杨戬登场；封神榜之变。</li>
+<li><strong>第四季「第二次封神」</strong>：天外天/天庭；封神台 PVP、神位系统、三界战场；旧作角色/地图/玩法全面回归（前尘旧事 + 新篇）。</li>
+<li><strong>运营词</strong>：开新服=新州/新天；合服=两界交汇；赛季=天门开阖；节日=旧梦怀旧夜；活动=仙人下凡事件（思凡令）。</li>
+</ul>
+<h2>8. 风险与合规</h2>
+<ol>
+<li><strong>坐骑</strong>：使用传统名马名目（照夜玉狮子、乌骓、汗血宝马、赤兔、乌云踏雪、绝影、的卢等），美术全部重画；保留“经典名马”的题材气质，不直接使用《剑侠世界》的原画/模型/图标，不在宣传中使用其商标。</li>
+<li><strong>门派</strong>：使用少林/武当/峨眉/丐帮/唐门/五毒等传统武侠公共名目；<strong>不使用某款游戏独有的门派名</strong>（如天王、翠烟、天忍、段氏等）；自创四派只做隐世支线。</li>
+<li><strong>思凡令</strong>：不绑战力、不卡主线；付费点放在限时体验/排面/情感；飞升前明确告知规则；首飞送体验令；未成年人/消费提示合规。</li>
+<li><strong>开局天门</strong>：不堆术语，3 分钟内用视觉+场景+天梯说清；避免大段旁白。</li>
+<li><strong>旧封神素材</strong>：复用 35G 旧封神素材翻新 or 全部重做？待你定；旧作剧情/角色权属确认后可续写。</li>
+<li><strong>现代段落</strong>：泛化城市、不出现真实品牌/人物；整体温暖向上。</li>
+</ol>
+<h2>9. 待你拍板</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>待定项</th>
+<th>我的建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创角</td>
+<td>只选男/女形象（+预设外观），不选门派/职业/属性；所有门派不限男女</td>
+</tr>
+<tr>
+<td>主门派名单</td>
+<td>第一章主推少林/武当/峨眉（三选一）；丐帮/唐门/五毒作第二季/新州开放；明教/华山/昆仑再后</td>
+</tr>
+<tr>
+<td>六派双流派命名</td>
+<td>棍少林/拳少林；剑武当/气武当；剑峨眉/医峨眉；掌丐/棍丐；袖箭唐门/机关唐门；毒五毒/蛊五毒</td>
+</tr>
+<tr>
+<td>Demo 体量</td>
+<td>三派各 1 个代表流派（少林·棍 / 武当·剑 / 峨眉·剑），第二流派与其余三派放正式版</td>
+</tr>
+<tr>
+<td>自创四派</td>
+<td>改隐世支线（青崖剑宗/镇岳刀门/听雨楼/百草谷），不做主门派</td>
+</tr>
+<tr>
+<td>开局见天门</td>
+<td>按 §3 八个触点全做（Demo 版做 1–6）</td>
+</tr>
+<tr>
+<td>坐骑名单</td>
+<td>照夜玉狮子、乌骓、汗血宝马、赤兔、乌云踏雪、绝影、的卢；还要加/删哪些？</td>
+</tr>
+<tr>
+<td>照夜飞升后</td>
+<td>默认留在人间（思凡令回去看/骑）；保留“觉醒天马”终极彩蛋</td>
+</tr>
+<tr>
+<td>思凡令</td>
+<td>档位 30/60/120 分钟；首飞送 1 张；价格/次数/产出由你定</td>
+</tr>
+<tr>
+<td>小师叔身份</td>
+<td><strong>暂缓</strong>：先放一边，不急着定（候选：2 林越＝转世/失忆身 / 1 失踪引路人 / 3 双主角）</td>
+</tr>
+<tr>
+<td>神话位面开篇</td>
+<td>A 封神大典篇（推荐） / B 千年之后 / C 你的大纲</td>
+</tr>
+<tr>
+<td>旧封神素材</td>
+<td>翻新复用 or 全部重做？</td>
+</tr>
+<tr>
+<td>片名/Demo</td>
+<td>工作暂定名《从武侠打到封神》（曾用名《十八岁的江湖》已弃用；商业正式名以后再定）；第一章《归云镇·白马》</td>
+</tr>
+</tbody>
+</table></div><div class="table-hint">← 左右滑动查看完整表格 →</div>
+<h2>10. 下一步</h2>
+<ol>
+<li>你拍板后：世界观 v5 定稿 + 一页 GDD（核心循环、首日体验、Demo 范围）+ 第一章任务文本（含三派拜师分支）；</li>
+<li>主美：先配齐生图/Spine 工具链（本机目前没有安装生图 MCP/插件），按“白马/天门/两界色调”出美术风格样张；同时给少林/武当/峨眉三派做视觉识别；</li>
+<li>服务端：请指两套参考服务端（今年这套完整养成 + 2023 封神/仙魔神域），我出架构盘点；重点看 §4.4 双位面/坐骑/飞行/思凡令模块 + 门派/转修/流派数据。</li>
+</ol>
+  </article>
+
+  <footer class="doc-foot">
+    <div>本文档为 <code>docs/design/worldview-v4.md</code> 的 H5 同步版（手机优先）。规则：所有策划案均保留 md 原稿，每次修改同步更新 H5。</div>
+    <div class="doc-delivery">生成时间：2026-12-31 17:39 · 生成脚本：<code>tools/build_h5.py</code> · 原稿：<a href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/worldview-v4.md" target="_blank" rel="noopener">worldview-v4.md</a></div>
+  </footer>
+</main>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="tocOverlay"></div>
+<aside id="tocDrawer" aria-label="目录">
+  <div class="toc-head">
+    <strong>目录</strong>
+    <button type="button" id="tocClose" aria-label="关闭目录">✕</button>
+  </div>
+  <div class="toc-sub">从武侠打到封神 · 世界观策划案 v4（暂定名）</div>
+  <nav class="toc-list" id="tocList">
+<a class="lv2" href="#sec-1" data-target="sec-1">0. 一页看懂</a>
+<a class="lv2" href="#sec-2" data-target="sec-2">1. v3 → v4 改了什么</a>
+<a class="lv2" href="#sec-3" data-target="sec-3">2. 双位面设定（速览）</a>
+<a class="lv3" href="#sec-3-1" data-target="sec-3-1">2.1 两界总览</a>
+<a class="lv3" href="#sec-3-2" data-target="sec-3-2">2.2 神话位面续写《封神之启缘》（承接旧作）</a>
+<a class="lv2" href="#sec-4" data-target="sec-4">3. 开局即见天门：让玩家第一分钟就感到“不止一个位面”</a>
+<a class="lv3" href="#sec-4-1" data-target="sec-4-1">3.1 设计目标</a>
+<a class="lv3" href="#sec-4-2" data-target="sec-4-2">3.2 开局时间轴（8 个触点）</a>
+<a class="lv3" href="#sec-4-3" data-target="sec-4-3">3.3 上界“大玩法大空间”（先预告、后开放）</a>
+<a class="lv3" href="#sec-4-4" data-target="sec-4-4">3.4 验收标准</a>
+<a class="lv2" href="#sec-5" data-target="sec-5">4. 坐骑与飞行：人间骑马，天上御剑</a>
+<a class="lv3" href="#sec-5-1" data-target="sec-5-1">4.1 人间界：经典名马谱系（保留初代剑侠的味）</a>
+<a class="lv3" href="#sec-5-2" data-target="sec-5-2">4.2 飞升后：御剑飞行 + 法宝飞行（上界的移动与探索平台）</a>
+<a class="lv3" href="#sec-5-3" data-target="sec-5-3">4.3 上界不可自由下凡：思凡令（限时氪金道具）</a>
+<a class="lv3" href="#sec-5-4" data-target="sec-5-4">4.4 对服务端的新模块（记下来给后续技术盘点）</a>
+<a class="lv2" href="#sec-6" data-target="sec-6">5. 创角与门派</a>
+<a class="lv3" href="#sec-6-1" data-target="sec-6-1">5.1 创角：只选男女形象，不选门派</a>
+<a class="lv3" href="#sec-6-2" data-target="sec-6-2">5.2 主门派：传统六派，主线拜师</a>
+<a class="lv3" href="#sec-6-3" data-target="sec-6-3">5.3 隐世支线：自创四派的新位置（不做主门派）</a>
+<a class="lv3" href="#sec-6-4" data-target="sec-6-4">5.4 境界</a>
+<a class="lv3" href="#sec-6-5" data-target="sec-6-5">5.5 世界观 ↔ 系统包装</a>
+<a class="lv2" href="#sec-7" data-target="sec-7">6. Demo 第一章《归云镇·白马》</a>
+<a class="lv2" href="#sec-8" data-target="sec-8">7. 长线内容节奏</a>
+<a class="lv2" href="#sec-9" data-target="sec-9">8. 风险与合规</a>
+<a class="lv2" href="#sec-10" data-target="sec-10">9. 待你拍板</a>
+<a class="lv2" href="#sec-11" data-target="sec-11">10. 下一步</a>
+  </nav>
+  <div class="toc-foot">
+    原稿：<a href="https://github.com/yangshengjie2027/dream_game/blob/main/docs/design/worldview-v4.md" target="_blank" rel="noopener">worldview-v4.md</a><br>
+    <a href="../index.html">← 返回文档中心</a>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var body=document.body, btn=document.getElementById('tocBtn'), drawer=document.getElementById('tocDrawer');
+  var overlay=document.getElementById('tocOverlay'), closeBtn=document.getElementById('tocClose');
+  var tocLinks=Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+  function setToc(open){
+    if(open){body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');}
+    else{body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
+  }
+  btn.addEventListener('click',function(){setToc(!body.classList.contains('toc-open'));});
+  closeBtn.addEventListener('click',function(){setToc(false);});
+  overlay.addEventListener('click',function(){setToc(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setToc(false);}});
+  tocLinks.forEach(function(a){a.addEventListener('click',function(){setToc(false);});});
+
+  var progress=document.getElementById('progress'), toTop=document.getElementById('toTop');
+  var headings=[];
+  tocLinks.forEach(function(a){
+    var el=document.getElementById(a.getAttribute('data-target'));
+    if(el){headings.push({el:el,link:a});}
+  });
+  headings.sort(function(a,b){return a.el.offsetTop-b.el.offsetTop;});
+  function onScroll(){
+    var doc=document.documentElement, top=doc.scrollTop||body.scrollTop;
+    var h=doc.scrollHeight-doc.clientHeight;
+    progress.style.width=(h>0?(top/h*100):0)+'%';
+    if(top>520){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+    var current=null;
+    for(var i=0;i<headings.length;i++){
+      if(headings[i].el.getBoundingClientRect().top<=120){current=headings[i];}else{break;}
+    }
+    tocLinks.forEach(function(a){a.classList.remove('active');});
+    if(current){current.link.classList.add('active');}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # dream_game
 
-> **《十八岁的江湖》**（暂定名）—— 开源武侠 MMORPG 实验项目：从前纯武侠的人间，一路打上天门，走进封神神话位面。
+> **《从武侠打到封神》**（工作暂定名，曾用名《十八岁的江湖》）—— 开源武侠 MMORPG 实验项目：从纯武侠的人间，一路打上天门，走进封神神话位面。
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Pre--production-orange.svg)](#roadmap)
@@ -15,7 +15,13 @@
 - **门派**：创角只选男女形象；主线拜师少林 / 武当 / 峨眉，后续开放丐帮 / 唐门 / 五毒；青崖剑宗等自创门派作为隐世支线
 - **主题**：怀旧、少年气、马踏江湖——**凡人的终点，是神话的起点。**
 
-完整世界观见 [docs/design/worldview-v4.md](docs/design/worldview-v4.md)。
+完整世界观：[H5 手机阅读版](https://yangshengjie2027.github.io/dream_game/h5/worldview-v4.html) · [文档中心](https://yangshengjie2027.github.io/dream_game/) · [md 原稿](docs/design/worldview-v4.md)。
+
+## 文档规范
+
+- 所有策划案（世界观、系统、剧情、美术、数值、Demo 设计等）都保留 **md 原稿**（`docs/design/`），并同步生成 **H5 版本**（`docs/h5/`）——H5 为手机阅读版，内容以 md 为准。
+- 每次修改 md 后运行：`python3 tools/build_h5.py docs/design/<文件名>.md`，把 md 与 H5 一起提交。
+- 文档中心（手机可看）：<https://yangshengjie2027.github.io/dream_game/>（入口 `docs/index.html`）。
 
 ## 开源说明
 
@@ -40,7 +46,11 @@ dream_game/
 ├── README.md
 ├── LICENSE
 ├── docs/
-│   └── design/          # 世界观、GDD、系统设计
+│   ├── index.html       # H5 文档中心
+│   ├── design/          # 策划案 md 原稿（世界观、GDD、系统设计等）
+│   └── h5/              # 策划案 H5 同步版（手机可看）
+├── tools/
+│   └── build_h5.py      # md → H5 生成脚本
 └── ...
 ```
 
